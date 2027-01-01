@@ -1,972 +1,459 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منتج مميز - متجر إلكتروني</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* ===== CSS Variables & Reset ===== */
-        :root {
-            --primary: #2d6a4f;
-            --primary-light: #40916c;
-            --primary-dark: #1b4332;
-            --accent: #e9c46a;
-            --accent-hover: #d4a843;
-            --bg-light: #f8f9fa;
-            --white: #ffffff;
-            --text-dark: #212529;
-            --text-muted: #6c757d;
-            --border-color: #dee2e6;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
-            --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
-            --shadow-lg: 0 20px 50px rgba(0,0,0,0.12);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --transition-fast: 150ms ease;
-            --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
-            --header-height: 70px;
-            --sidebar-width: 380px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الجزائر – تفاصيل المنتج وإتمام الطلب</title>
+<style>
+:root{
+  --primary:#1b4f72;
+  --primary-dark:#133a55;
+  --accent:#e8a33d;
+  --accent-dark:#c98a2f;
+  --dark:#1b2a41;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#2b3445;
+  --muted:#6b7688;
+  --border:#e3e8ee;
+  --success:#2e7d32;
+  --danger:#c0392b;
+  --radius:10px;
+  --shadow:0 4px 14px rgba(27,42,65,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Tajawal","Cairo","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{display:block;max-width:100%}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 16px}
 
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-        body {
-            font-family: 'Tajawal', system-ui, sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.7;
-            direction: rtl;
-            overflow-x: hidden;
-        }
-        img { max-width: 100%; height: auto; display: block; border-radius: var(--radius-md); }
-        a { text-decoration: none; color: inherit; }
-        button { font-family: inherit; cursor: pointer; border: none; background: none; }
-        input, textarea, select { font-family: inherit; font-size: 1rem; }
-        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* ========== رأس الموقع ========== */
+.site-header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-size:1.4rem;font-weight:800;color:var(--accent);letter-spacing:.5px}
+.logo span{color:#fff}
+.topbar nav ul{display:flex;gap:22px}
+.topbar nav ul a{font-size:.92rem;color:#e8ecf2;transition:color .2s}
+.topbar nav ul a:hover{color:var(--accent)}
 
-        /* ===== Layout ===== */
-        .page-wrapper { display: flex; flex-direction: column; min-height: 100vh; }
-        main { flex: 1; padding-top: var(--header-height); }
+/* ========== معرض الصور ========== */
+.product-section{padding:40px 0 20px}
+.product-grid{display:grid;grid-template-columns:380px 1fr;gap:30px;align-items:start}
+.gallery{position:sticky;top:95px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.gallery-main{border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.gallery-thumbs{display:flex;gap:10px}
+.thumb{flex:1;cursor:pointer;border-radius:8px;overflow:hidden;opacity:.75;transition:opacity .2s,border-color .2s;border:2px solid transparent}
+.thumb.active{border-color:var(--accent);opacity:1}
+.thumb:hover{opacity:1}
 
-        /* ===== Header ===== */
-        .header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            height: var(--header-height);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 1.5rem; transition: box-shadow var(--transition-normal);
-        }
-        .header.scrolled { box-shadow: var(--shadow-sm); }
-        .logo { font-weight: 800; font-size: 1.5rem; color: var(--primary); letter-spacing: -0.5px; }
-        .logo span { color: var(--accent); }
-        .header-actions { display: flex; align-items: center; gap: 1rem; }
-        .icon-btn {
-            width: 44px; height: 44px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: var(--text-dark); background: var(--bg-light);
-            transition: all var(--transition-fast); position: relative;
-        }
-        .icon-btn:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
-        .cart-count {
-            position: absolute; top: -4px; left: -4px;
-            background: var(--accent); color: var(--primary-dark);
-            font-size: 0.7rem; font-weight: 700; width: 20px; height: 20px;
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            transform: scale(0); transition: transform var(--transition-fast);
-        }
-        .cart-count.visible { transform: scale(1); }
+/* حاويات الصور – aspect-ratio ثابت مع دعم المتصفحات القديمة */
+.img-wrap{position:relative;overflow:hidden;background:#eef2f6;aspect-ratio:4/3}
+.img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@supports not (aspect-ratio:4/3){
+  .img-wrap{height:0;padding-bottom:75%}
+  .img-wrap img{position:absolute;top:0;right:0;width:100%;height:100%}
+}
+.gallery-main .img-wrap{border-radius:var(--radius) var(--radius) 0 0}
+.thumb .img-wrap{border-radius:6px;aspect-ratio:1/1}
+@supports not (aspect-ratio:1/1){.thumb .img-wrap{padding-bottom:100%;height:0}}
 
-        /* ===== Product Section ===== */
-        .product-section { padding: 3rem 1.5rem; max-width: 1200px; margin: 0 auto; width: 100%; }
-        .product-grid {
-            display: grid; grid-template-columns: 1fr; gap: 2.5rem;
-            align-items: start;
-        }
+/* ========== تفاصيل المنتج ========== */
+.product-details{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.breadcrumb a{color:var(--primary)}
+.product-title{font-size:1.7rem;font-weight:800;color:var(--dark);margin-bottom:10px}
+.rating-row{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.stars{color:var(--accent);letter-spacing:1px}
+.price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.price{font-size:1.9rem;font-weight:800;color:var(--primary)}
+.old-price{font-size:1rem;color:var(--muted);text-decoration:line-through}
+.discount{background:var(--accent);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:20px;font-weight:700}
+.short-desc{color:var(--muted);font-size:.95rem;margin-bottom:18px;border-right:3px solid var(--accent);padding-right:12px}
 
-        /* --- Gallery --- */
-        .gallery { position: sticky; top: calc(var(--header-height) + 1.5rem); }
-        .main-image-wrapper {
-            position: relative; aspect-ratio: 1/1; border-radius: var(--radius-lg);
-            overflow: hidden; background: var(--white); box-shadow: var(--shadow-md);
-            cursor: zoom-in;
-        }
-        .main-image {
-            width: 100%; height: 100%; object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .main-image-wrapper:hover .main-image { transform: scale(1.05); }
-        .thumbnails {
-            display: flex; gap: 0.75rem; margin-top: 1rem; overflow-x: auto; padding-bottom: 0.5rem;
-            scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-        }
-        .thumb {
-            flex: 0 0 80px; height: 80px; border-radius: var(--radius-sm);
-            overflow: hidden; border: 2px solid transparent; cursor: pointer;
-            opacity: 0.6; transition: all var(--transition-normal); scroll-snap-align: start;
-            box-shadow: var(--shadow-sm);
-        }
-        .thumb.active, .thumb:hover { opacity: 1; border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow-md); }
-        .thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+/* معلومات المنتج – خلفية واضحة + z-index لمنع التداخل مع الصورة */
+.product-info{position:relative;z-index:5;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:22px;box-shadow:0 2px 8px rgba(27,42,65,.06)}
+.product-info::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius);background:var(--card)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.info-item{font-size:.88rem;color:var(--text)}
+.info-item strong{display:block;color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+.stock{color:var(--success);font-weight:700}
+.qty-row{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.qty-row label{font-weight:700;color:var(--dark)}
+.qty-input{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.qty-input button{background:#f1f4f8;border:none;padding:8px 14px;cursor:pointer;font-size:1rem;color:var(--dark)}
+.qty-input input{width:50px;text-align:center;border:none;border-right:1px solid var(--border);border-left:1px solid var(--border);font-size:1rem;padding:6px 0;outline:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-outline{border-color:var(--primary);color:var(--primary);background:transparent}
+.btn-outline:hover{background:var(--primary);color:#fff}
 
-        /* --- Info --- */
-        .product-info { animation: fadeInUp 0.6s var(--transition-normal) both; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .badge { display: inline-block; background: var(--accent); color: var(--primary-dark); padding: 0.35rem 0.85rem; border-radius: 100px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0.4); } 50% { box-shadow: 0 0 0 10px rgba(233, 196, 106, 0); } }
-        .product-title { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; color: var(--text-dark); line-height: 1.3; margin-bottom: 0.5rem; }
-        .product-rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.95rem; }
-        .stars { color: var(--accent); letter-spacing: 2px; }
-        .price-block { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px dashed var(--border-color); }
-        .current-price { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--primary); }
-        .old-price { font-size: 1.1rem; color: var(--text-muted); text-decoration: line-through; }
-        .discount-tag { background: var(--primary); color: var(--white); padding: 0.2rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700; }
+/* ========== المميزات (أيقونات SVG قياسية) ========== */
+.features-section{background:var(--card);border-top:1px solid var(--border);padding:34px 0}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.feature-card{padding:18px 12px;border-radius:var(--radius);transition:transform .2s}
+.feature-card:hover{transform:translateY(-4px)}
+.feature-card svg{color:var(--accent);margin-bottom:12px}
+.feature-card h4{color:var(--dark);font-size:1rem;margin-bottom:6px}
+.feature-card p{color:var(--muted);font-size:.85rem}
 
-        /* --- Variants (Color/Size) --- */
-        .variant-group { margin-bottom: 1.5rem; }
-        .variant-label { display: block; font-weight: 700; margin-bottom: 0.75rem; font-size: 1rem; color: var(--text-dark); }
-        .variant-options { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-        .variant-btn {
-            padding: 0.6rem 1.2rem; border: 2px solid var(--border-color); border-radius: var(--radius-sm);
-            font-weight: 600; font-size: 0.95rem; color: var(--text-dark); background: var(--white);
-            transition: all var(--transition-fast); min-width: 50px; text-align: center;
-        }
-        .variant-btn:hover { border-color: var(--primary-light); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-        .variant-btn.active { border-color: var(--primary); background: var(--primary); color: var(--white); box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3); }
-        .variant-btn.color-option { width: 44px; height: 44px; padding: 0; border-radius: 50%; position: relative; min-width: unset; }
-        .variant-btn.color-option::after {
-            content: ''; position: absolute; inset: -3px; border: 2px solid var(--primary); border-radius: 50%;
-            opacity: 0; transform: scale(0.8); transition: all var(--transition-fast);
-        }
-        .variant-btn.color-option.active::after { opacity: 1; transform: scale(1); }
-        .variant-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; border-color: var(--border-color); background: var(--bg-light); }
-        .variant-btn:disabled:hover { box-shadow: none; }
+/* ========== نموذج إتمام الطلب ========== */
+.checkout-section{padding:40px 0 60px}
+.section-title{font-size:1.5rem;font-weight:800;color:var(--dark);margin-bottom:8px;text-align:center}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:28px;font-size:.95rem}
+.checkout-card{max-width:640px;margin:0 auto;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:700;color:var(--dark);font-size:.9rem;margin-bottom:6px}
+.form-group label .req{color:var(--danger)}
+.form-control{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-size:.95rem;font-family:inherit;background:#fbfcfe;transition:border-color .2s}
+.form-control:focus{outline:none;border-color:var(--primary)}
+select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7688' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:16px;padding-left:34px}
+textarea.form-control{resize:vertical;min-height:90px}
+.payment-options{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.payment-option{flex:1;min-width:120px;border:1px solid var(--border);border-radius:8px;padding:12px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:border-color .2s;font-size:.88rem}
+.payment-option:hover{border-color:var(--primary)}
+.payment-option input{accent-color:var(--primary)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.btn-block{width:100%;margin-top:10px;padding:14px}
+.total-line{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;color:var(--dark);margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--border)}
 
-        /* --- Quantity Selector --- */
-        .quantity-selector { display: flex; align-items: center; gap: 0; border: 2px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; width: fit-content; margin-bottom: 2rem; }
-        .qty-btn { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--text-dark); transition: background var(--transition-fast); }
-        .qty-btn:hover { background: var(--bg-light); color: var(--primary); }
-        .qty-input { width: 60px; height: 50px; text-align: center; border: none; outline: none; font-weight: 700; font-size: 1.1rem; -moz-appearance: textfield; }
-        .qty-input::-webkit-outer-spin-button, .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+/* ========== تذييل ========== */
+.site-footer{background:var(--dark);color:#cdd6e0;padding:34px 0 20px;font-size:.88rem;text-align:center}
 
-        /* --- Action Buttons --- */
-        .action-btns { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-            padding: 1rem 2rem; border-radius: var(--radius-md); font-weight: 700; font-size: 1rem;
-            transition: all var(--transition-normal); white-space: nowrap;
-        }
-        .btn-primary { background: var(--primary); color: var(--white); flex: 1; min-width: 200px; box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(45, 106, 79, 0.4); }
-        .btn-primary:active { transform: translateY(0); }
-        .btn-secondary { background: var(--white); color: var(--primary); border: 2px solid var(--primary); padding: 1rem 1.5rem; }
-        .btn-secondary:hover { background: var(--primary); color: var(--white); }
-        .btn-wishlist { width: 54px; height: 54px; border-radius: var(--radius-md); border: 2px solid var(--border-color); color: var(--text-muted); transition: all var(--transition-fast); flex-shrink: 0; }
-        .btn-wishlist:hover, .btn-wishlist.active { border-color: #e74c3c; color: #e74c3c; background: #fdf2f2; transform: rotate(-5deg) scale(1.1); }
-        .btn-wishlist.active { animation: heartBeat 0.4s ease; }
-        @keyframes heartBeat { 0% { transform: scale(1); } 50% { transform: scale(1.3) rotate(-5deg); } 100% { transform: scale(1) rotate(-5deg); } }
-
-        /* --- Meta Info --- */
-        .meta-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
-        .meta-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem; background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--border-color); transition: var(--transition-fast); }
-        .meta-item:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
-        .meta-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); background: rgba(45, 106, 79, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
-        .meta-text strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
-        .meta-text span { font-size: 0.85rem; color: var(--text-muted); }
-
-        /* ===== Side Cart / Sidebar ===== */
-        .sidebar-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1050;
-            opacity: 0; visibility: hidden; transition: all var(--transition-normal);
-            backdrop-filter: blur(4px);
-        }
-        .sidebar-overlay.active { opacity: 1; visibility: visible; }
-        .sidebar {
-            position: fixed; top: 0; left: 0; width: var(--sidebar-width); max-width: 100%; height: 100vh;
-            background: var(--white); z-index: 1060; transform: translateX(-100%);
-            display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
-            transition: transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .sidebar.active { transform: translateX(0); }
-        .sidebar-header { padding: 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--white); z-index: 1; }
-        .sidebar-title { font-weight: 800; font-size: 1.25rem; color: var(--primary); }
-        .close-sidebar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: var(--transition-fast); }
-        .close-sidebar:hover { background: var(--bg-light); color: var(--text-dark); transform: rotate(90deg); }
-        .sidebar-body { flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
-        .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
-        .cart-empty svg { width: 80px; height: 80px; margin-bottom: 1rem; opacity: 0.5; }
-        .cart-item { display: flex; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); position: relative; animation: slideInRight 0.4s ease both; }
-        @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-        .cart-item-img { width: 70px; height: 70px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
-        .cart-item-details { flex: 1; min-width: 0; }
-        .cart-item-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .cart-item-variant { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
-        .cart-item-price { font-weight: 700; color: var(--primary); font-size: 1rem; }
-        .cart-item-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
-        .cart-item-remove { position: absolute; top: 0; left: 0; color: var(--text-muted); font-size: 0.8rem; padding: 0.25rem; transition: var(--transition-fast); }
-        .cart-item-remove:hover { color: #e74c3c; }
-        .sidebar-footer { padding: 1.5rem; border-top: 1px solid var(--border-color); background: var(--white); position: sticky; bottom: 0; z-index: 1; animation: fadeInUp 0.4s ease both; }
-        .cart-summary { margin-bottom: 1.5rem; }
-        .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.95rem; }
-        .summary-row.total { font-weight: 800; font-size: 1.1rem; color: var(--primary); padding-top: 0.75rem; border-top: 1px dashed var(--border-color); margin-top: 0.5rem; }
-        .btn-checkout { width: 100%; padding: 1rem; font-size: 1.05rem; border-radius: var(--radius-md); }
-
-        /* ===== Mobile Sticky Cart Bar ===== */
-        .mobile-cart-bar {
-            position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
-            background: var(--white); border-top: 1px solid var(--border-color);
-            padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.08); transform: translateY(100%); transition: transform var(--transition-normal);
-            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-        }
-        .mobile-cart-bar.visible { transform: translateY(0); }
-        .mobile-cart-summary { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; }
-        .mobile-cart-count { font-size: 0.8rem; color: var(--text-muted); }
-        .mobile-cart-total { font-weight: 800; font-size: 1.1rem; color: var(--primary); }
-        .mobile-cart-bar .btn { padding: 0.85rem 1.5rem; font-size: 0.95rem; white-space: nowrap; flex-shrink: 0; }
-
-        /* ===== Order Form Modal ===== */
-        .modal-overlay {
-            position: fixed; inset: 0; z-index: 2000;
-            display: flex; align-items: center; justify-content: center; padding: 1rem;
-            opacity: 0; visibility: hidden; transition: all var(--transition-normal);
-        }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-overlay.active .modal { transform: scale(1) translateY(0); opacity: 1; }
-        .modal {
-            background: var(--white); border-radius: var(--radius-lg); max-width: 500px; width: 100%; max-height: 90vh;
-            overflow-y: auto; box-shadow: var(--shadow-lg);
-            transform: scale(0.9) translateY(20px); opacity: 0; transition: all var(--transition-normal);
-        }
-        .modal-header { padding: 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--white); z-index: 1; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
-        .modal-title { font-weight: 800; font-size: 1.25rem; color: var(--primary); }
-        .close-modal { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: var(--transition-fast); }
-        .close-modal:hover { background: var(--bg-light); color: var(--text-dark); }
-        .modal-body { padding: 1.5rem; }
-        .form-group { margin-bottom: 1.25rem; }
-        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
-        .form-input, .form-select, .form-textarea {
-            width: 100%; padding: 0.85rem 1rem; border: 2px solid var(--border-color); border-radius: var(--radius-sm);
-            background: var(--white); color: var(--text-dark); transition: all var(--transition-fast);
-        }
-        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15); }
-        .form-input.error, .form-select.error { border-color: #e74c3c; }
-        .error-msg { color: #e74c3c; font-size: 0.8rem; margin-top: 0.35rem; display: none; align-items: center; gap: 0.3rem; }
-        .error-msg.visible { display: flex; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .form-textarea { min-height: 100px; resize: vertical; }
-        .modal-footer { padding: 1.5rem; border-top: 1px solid var(--border-color); display: flex; gap: 1rem; justify-content: flex-end; position: sticky; bottom: 0; background: var(--white); z-index: 1; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
-        .btn-cancel { padding: 0.85rem 1.5rem; border-radius: var(--radius-md); font-weight: 700; color: var(--text-muted); border: 2px solid var(--border-color); transition: var(--transition-fast); }
-        .btn-cancel:hover { border-color: var(--text-muted); color: var(--text-dark); }
-        .btn-submit { padding: 0.85rem 2rem; border-radius: var(--radius-md); font-weight: 700; background: var(--primary); color: var(--white); transition: var(--transition-normal); }
-        .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
-        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-
-        /* ===== Toast Notification ===== */
-        .toast-container { position: fixed; top: calc(var(--header-height) + 1rem); left: 1rem; right: 1rem; z-index: 3000; display: flex; flex-direction: column; gap: 0.75rem; pointer-events: none; max-width: 400px; margin: 0 auto; }
-        .toast {
-            background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); padding: 1rem 1.25rem;
-            display: flex; align-items: flex-start; gap: 1rem; transform: translateX(120%); opacity: 0;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); border-right: 4px solid var(--primary); pointer-events: auto;
-            animation: slideInToast 0.4s forwards;
-        }
-        @keyframes slideInToast { to { transform: translateX(0); opacity: 1; } }
-        .toast.hide { animation: slideOutToast 0.3s forwards; }
-        @keyframes slideOutToast { to { transform: translateX(120%); opacity: 0; } }
-        .toast.success { border-color: #27ae60; }
-        .toast.error { border-color: #e74c3c; }
-        .toast-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-        .toast.success .toast-icon { background: rgba(39, 174, 96, 0.1); color: #27ae60; }
-        .toast.error .toast-icon { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
-        .toast-content { flex: 1; }
-        .toast-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.2rem; }
-        .toast-message { font-size: 0.85rem; color: var(--text-muted); }
-        .toast-close { color: var(--text-muted); padding: 0.25rem; transition: var(--transition-fast); }
-        .toast-close:hover { color: var(--text-dark); transform: rotate(90deg); }
-
-        /* ===== Footer ===== */
-        .footer { background: var(--text-dark); color: rgba(255,255,255,0.7); padding: 3rem 1.5rem 1.5rem; margin-top: auto; }
-        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 2rem; }
-        .footer-brand .logo { color: var(--white); margin-bottom: 1rem; display: inline-block; }
-        .footer-brand p { font-size: 0.95rem; line-height: 1.8; }
-        .footer-links h4 { color: var(--white); font-weight: 700; margin-bottom: 1rem; font-size: 1rem; }
-        .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-        .footer-links a { transition: color var(--transition-fast); }
-        .footer-links a:hover { color: var(--accent); }
-        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.85rem; max-width: 1200px; margin: 0 auto; }
-
-        /* ===== Responsive ===== */
-        @media (min-width: 768px) {
-            .product-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
-            .footer-grid { grid-template-columns: 2fr repeat(3, 1fr); }
-            .mobile-cart-bar { display: none; }
-        }
-        @media (max-width: 767px) {
-            .header { padding: 0 1rem; }
-            .product-section { padding: 1.5rem 1rem; }
-            .sidebar { width: 100%; var(--sidebar-width: 100%); }
-            .action-btns { flex-direction: column; }
-            .btn-primary { width: 100%; }
-            .btn-wishlist { margin: 0 auto; }
-            .form-row { grid-template-columns: 1fr; }
-            .modal-footer { flex-direction: column-reverse; }
-            .modal-footer .btn { width: 100%; }
-        }
-        @media (max-width: 480px) {
-            .thumbnails { gap: 0.5rem; }
-            .thumb { flex: 0 0 70px; height: 70px; }
-            .meta-list { grid-template-columns: 1fr; }
-        }
-
-        /* ===== Reduced Motion ===== */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-        }
-    </style>
+/* ========== استعلامات الهاتف ========== */
+@media(max-width:992px){
+  .product-grid{grid-template-columns:300px 1fr;gap:20px}
+}
+@media(max-width:768px){
+  /* إزالة sticky عن المعرض كلياً */
+  .gallery{position:static !important;top:auto !important;align-self:stretch}
+  /* عمود واحد: الصورة بالأعلى تليها التفاصيل */
+  .product-grid{grid-template-columns:1fr !important}
+  .product-section{padding:24px 0 10px}
+  .product-details{padding:20px}
+  .form-row{grid-template-columns:1fr}
+  .checkout-card{padding:20px}
+  .site-header nav{display:none}
+  .topbar{justify-content:center}
+}
+@media(max-width:480px){
+  .actions{flex-direction:column}
+  .btn{width:100%}
+}
+</style>
 </head>
 <body>
 
-<div class="page-wrapper">
-    <!-- Header -->
-    <header class="header" id="header" role="banner">
-        <a href="#" class="logo" aria-label="الرئيسية">متجر<span>ك</span></a>
-        <div class="header-actions">
-            <button class="icon-btn" id="cartToggle" aria-label="سلة التسوق" aria-expanded="false" aria-controls="sidebar">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                <span class="cart-count" id="cartCount" aria-live="polite">0</span>
-            </button>
-            <button class="icon-btn" aria-label="البحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main role="main">
-        <section class="product-section" aria-labelledby="productTitle">
-            <div class="product-grid">
-                <!-- Gallery -->
-                <div class="gallery">
-                    <div class="main-image-wrapper" id="mainImageWrapper">
-                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="صورة المنتج الرئيسية" class="main-image" id="mainImage" loading="eager">
-                    </div>
-                    <div class="thumbnails" id="thumbnails" role="list" aria-label="صور المنتج المصغرة">
-                        <button class="thumb active" data-src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" aria-label="صورة 1" aria-current="true"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80" alt=""></button>
-                        <button class="thumb" data-src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80" aria-label="صورة 2"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt=""></button>
-                        <button class="thumb" data-src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80" aria-label="صورة 3"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&q=80" alt=""></button>
-                        <button class="thumb" data-src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&q=80" aria-label="صورة 4"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=200&q=80" alt=""></button>
-                    </div>
-                </div>
-
-                <!-- Info -->
-                <div class="product-info">
-                    <span class="badge">الأكثر مبيعاً</span>
-                    <h1 class="product-title" id="productTitle">حقيبة ظهر جلدية فاخرة</h1>
-                    <div class="product-rating" role="img" aria-label="تقييم 4.5 من 5 نجوم">
-                        <span class="stars" aria-hidden="true">★★★★☆</span>
-                        <span>(128 تقييم)</span>
-                    </div>
-                    <div class="price-block">
-                        <span class="current-price" id="currentPrice">349.00 <small>ر.س</small></span>
-                        <span class="old-price" id="oldPrice">499.00 ر.س</span>
-                        <span class="discount-tag">خصم 30%</span>
-                    </div>
-
-                    <!-- Color Variants -->
-                    <fieldset class="variant-group" aria-labelledby="colorLabel">
-                        <legend class="variant-label" id="colorLabel">اختر اللون</legend>
-                        <div class="variant-options" id="colorOptions" role="radiogroup" aria-label="الألوان المتاحة">
-                            <button type="button" class="variant-btn color-option active" style="background:#2c3e50;" data-color="كحلي" data-price="349" data-old-price="499" aria-label="لون كحلي" aria-pressed="true" role="radio"></button>
-                            <button type="button" class="variant-btn color-option" style="background:#34495e;" data-color="أسود" data-price="349" data-old-price="499" aria-label="لون أسود" aria-pressed="false" role="radio"></button>
-                            <button type="button" class="variant-btn color-option" style="background:#c0392b;" data-color="أحمر" data-price="369" data-old-price="529" aria-label="لون أحمر" aria-pressed="false" role="radio"></button>
-                            <button type="button" class="variant-btn color-option" style="background:#d4ac0d;" data-color="ذهبي" data-price="389" data-old-price="549" aria-label="لون ذهبي" aria-pressed="false" role="radio"></button>
-                            <button type="button" class="variant-btn color-option" style="background:#ecf0f1; border-color:#bdc3c7;" data-color="بيج" data-price="349" data-old-price="499" aria-label="لون بيج" aria-pressed="false" role="radio"></button>
-                        </div>
-                    </fieldset>
-
-                    <!-- Size Variants -->
-                    <fieldset class="variant-group" aria-labelledby="sizeLabel">
-                        <legend class="variant-label" id="sizeLabel">اختر المقاس</legend>
-                        <div class="variant-options" id="sizeOptions" role="radiogroup" aria-label="المقاسات المتاحة">
-                            <button type="button" class="variant-btn active" data-size="S" aria-label="مقاس صغير" aria-pressed="true" role="radio">S</button>
-                            <button type="button" class="variant-btn active" data-size="M" aria-label="مقاس متوسط" aria-pressed="false" role="radio">M</button>
-                            <button type="button" class="variant-btn" data-size="L" aria-label="مقاس كبير" aria-pressed="false" role="radio">L</button>
-                            <button type="button" class="variant-btn" data-size="XL" aria-label="مقاس كبير جداً" aria-pressed="false" role="radio">XL</button>
-                            <button type="button" class="variant-btn" data-size="XXL" aria-label="مقاس كبير جداً جداً" aria-pressed="false" role="radio" disabled>XXL</button>
-                        </div>
-                    </fieldset>
-
-                    <!-- Quantity -->
-                    <div class="variant-group">
-                        <label class="variant-label" for="qtyInput">الكمية</label>
-                        <div class="quantity-selector">
-                            <button type="button" class="qty-btn" id="qtyMinus" aria-label="تقليل الكمية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
-                            <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="10" aria-label="الكمية" inputmode="numeric">
-                            <button type="button" class="qty-btn" id="qtyPlus" aria-label="زيادة الكمية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
-                        </div>
-                    </div>
-
-                    <!-- Actions -->
-                    <div class="action-btns">
-                        <button type="button" class="btn btn-primary" id="addToCartBtn" aria-haspopup="dialog" aria-controls="sidebar">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                            أضف إلى السلة
-                        </button>
-                        <button type="button" class="btn btn-wishlist" id="wishlistBtn" aria-label="أضف إلى المفضلة" aria-pressed="false">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                        </button>
-                        <button type="button" class="btn btn-secondary" id="buyNowBtn">اشتري الآن</button>
-                    </div>
-
-                    <!-- Meta -->
-                    <div class="meta-list" role="list">
-                        <div class="meta-item"><div class="meta-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><truck x1="1" y1="1" x2="23" y2="23"></truck></svg></div><div class="meta-text"><strong>شحن مجاني</strong><span>للطلبات فوق 200 ر.س</span></div></div>
-                        <div class="meta-item"><div class="meta-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rotate center="12 12" angle="180"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9z"></path></rotate></svg></div><div class="meta-text"><strong>إرجاع سهل</strong><span>خلال 14 يوماً</span></div></div>
-                        <div class="meta-item"><div class="meta-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><shield x1="1" y1="1" x2="23" y2="23"></shield></svg></div><div class="meta-text"><strong>ضمان سنتين</strong><span>ضمان المصنع الرسمي</span></div></div>
-                        <div class="meta-item"><div class="meta-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><message-circle x1="1" y1="1" x2="23" y2="23"></message-circle></svg></div><div class="meta-text"><strong>دعم 24/7</strong><span>فريق متخصص</span></div></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Sidebar Cart -->
-    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
-    <aside class="sidebar" id="sidebar" role="dialog" aria-modal="true" aria-labelledby="sidebarTitle">
-        <div class="sidebar-header">
-            <h2 class="sidebar-title" id="sidebarTitle">سلة التسوق</h2>
-            <button class="close-sidebar" id="closeSidebar" aria-label="إغلاق السلة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-        </div>
-        <div class="sidebar-body" id="sidebarBody">
-            <div class="cart-empty" id="cartEmptyState">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                <p>سلتك فارغة حالياً</p>
-                <span>أضف منتجات رائعة لتبدأ التسوق</span>
-            </div>
-        </div>
-        <div class="sidebar-footer" id="sidebarFooter" hidden>
-            <div class="cart-summary">
-                <div class="summary-row"><span>المجموع الفرعي</span><span id="subtotalPrice">0.00 ر.س</span></div>
-                <div class="summary-row"><span>الشحن</span><span id="shippingPrice">مجاني</span></div>
-                <div class="summary-row total"><span>الإجمالي</span><span id="totalPrice">0.00 ر.س</span></div>
-            </div>
-            <button class="btn btn-primary btn-checkout" id="checkoutBtn">الانتقال للدفع</button>
-        </div>
-    </aside>
-
-    <!-- Mobile Cart Bar -->
-    <div class="mobile-cart-bar" id="mobileCartBar" role="complementary" aria-label="ملخص السلة" hidden>
-        <div class="mobile-cart-summary">
-            <span class="mobile-cart-count" id="mobileCartCount">0 منتج في السلة</span>
-            <span class="mobile-cart-total" id="mobileCartTotal">0.00 ر.س</span>
-        </div>
-        <button class="btn btn-primary" id="mobileCheckoutBtn">عرض السلة</button>
+<header class="site-header">
+  <div class="container">
+    <div class="topbar">
+      <a href="#" class="logo">متجر<span>الجزائر</span></a>
+      <nav>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#">المنتجات</a></li>
+          <li><a href="#">المميزات</a></li>
+          <li><a href="#">الطلب</a></li>
+        </ul>
+      </nav>
     </div>
+  </div>
+</header>
 
-    <!-- Order Modal -->
-    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="modal-header">
-                <h3 class="modal-title" id="modalTitle">إتمام الطلب</h3>
-                <button class="close-modal" id="closeModal" aria-label="إغلاق"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+<main>
+  <!-- ===== قسم المنتج ===== -->
+  <section class="product-section">
+    <div class="container">
+      <div class="product-grid">
+        <!-- المعرض (sticky على سطح المكتب فقط) -->
+        <aside class="gallery">
+          <div class="gallery-main">
+            <div class="img-wrap"><img src="https://picsum.photos/seed/prod-main/800/600.jpg" alt="المنتج الرئيسي"></div>
+          </div>
+          <div class="gallery-thumbs">
+            <div class="thumb active"><div class="img-wrap"><img src="https://picsum.photos/seed/prod-1/400/400.jpg" alt="صورة 1"></div></div>
+            <div class="thumb"><div class="img-wrap"><img src="https://picsum.photos/seed/prod-2/400/400.jpg" alt="صورة 2"></div></div>
+            <div class="thumb"><div class="img-wrap"><img src="https://picsum.photos/seed/prod-3/400/400.jpg" alt="صورة 3"></div></div>
+          </div>
+        </aside>
+        <!-- التفاصيل -->
+        <div class="product-details">
+          <p class="breadcrumb"><a href="#">الرئيسية</a> / <a href="#">قطع الغيار</a> / المنتج</p>
+          <h1 class="product-title">مجموعة إضاءة أمامية احترافية للشاحنات</h1>
+          <div class="rating-row">
+            <span class="stars">★★★★★</span>
+            <span>(24 تقييماً)</span>
+          </div>
+          <div class="price-row">
+            <span class="price">12,500 دج</span>
+            <span class="old-price">15,900 دج</span>
+            <span class="discount">خصم 22%</span>
+          </div>
+          <p class="short-desc">مصابيح LED عالية التحمل مع هيكل معدني مقاوم للصدمات والماء بمعيار IP67، مناسبة لظروف الطرق الصحراوية والجبلية.</p>
+
+          <div class="product-info">
+            <div class="info-grid">
+              <div class="info-item"><strong>التوفر</strong><span class="stock">متوفر في المخزن</span></div>
+              <div class="info-item"><strong>الوزن</strong>2.4 كغ</div>
+              <div class="info-item"><strong>الضمان</strong>24 شهراً</div>
+              <div class="info-item"><strong>الشحن</strong>مجاني داخل الجزائر</div>
             </div>
-            <form class="modal-body" id="orderForm" novalidate>
-                <div class="form-group">
-                    <label class="form-label" for="name">الاسم الكامل <span aria-hidden="true">*</span></label>
-                    <input type="text" class="form-input" id="name" name="name" required autocomplete="name" placeholder="أحمد محمد">
-                    <div class="error-msg" id="nameError" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>الاسم مطلوب</div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label" for="phone">رقم الجوال <span aria-hidden="true">*</span></label>
-                        <input type="tel" class="form-input" id="phone" name="phone" required autocomplete="tel" placeholder="05XXXXXXXX" pattern="^05\d{8}$">
-                        <div class="error-msg" id="phoneError" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>رقم جوال سعودي صحيح مطلوب</div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="email">البريد الإلكتروني</label>
-                        <input type="email" class="form-input" id="email" name="email" autocomplete="email" placeholder="example@mail.com">
-                        <div class="error-msg" id="emailError" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>بريد إلكتروني غير صالح</div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="city">المدينة <span aria-hidden="true">*</span></label>
-                    <select class="form-select" id="city" name="city" required>
-                        <option value="">اختر المدينة</option>
-                        <option value="riyadh">الرياض</option>
-                        <option value="jeddah">جدة</option>
-                        <option value="dammam">الدمام</option>
-                        <option value="makkah">مكة المكرمة</option>
-                        <option value="madina">المدينة المنورة</option>
-                        <option value="other">أخرى</option>
-                    </select>
-                    <div class="error-msg" id="cityError" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>الرجاء اختيار المدينة</div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="address">العنوان التفصيلي <span aria-hidden="true">*</span></label>
-                    <textarea class="form-textarea" id="address" name="address" required placeholder="حي، شارع، رقم المبنى، شقة..."></textarea>
-                    <div class="error-msg" id="addressError" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>العنوان مطلوب</div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="notes">ملاحظات للطلب (اختياري)</label>
-                    <textarea class="form-textarea" id="notes" name="notes" placeholder="أي تعليمات خاصة بالتوصيل..."></textarea>
-                </div>
-            </form>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-cancel" id="cancelOrder">إلغاء</button>
-                <button type="submit" form="orderForm" class="btn btn-submit" id="submitOrder">
-                    <span class="btn-text">تأكيد الطلب</span>
-                    <span class="btn-loader" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path></svg></span>
-                </button>
+          </div>
+
+          <div class="qty-row">
+            <label>الكمية</label>
+            <div class="qty-input">
+              <button type="button">−</button>
+              <input type="text" value="1" readonly>
+              <button type="button">+</button>
             </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary">أضف إلى السلة</button>
+            <button class="btn btn-outline">اطلب الآن</button>
+          </div>
         </div>
+      </div>
     </div>
+  </section>
 
-    <!-- Toast Container -->
-    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
-
-    <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="#" class="logo" aria-label="الرئيسية">متجر<span>ك</span></a>
-                <p>نقدم لك أفضل المنتجات بجودة عالية وأسعار تنافسية. تجربة تسوق فريدة وموثوقة.</p>
-            </div>
-            <nav class="footer-links" aria-label="روابط سريعة">
-                <h4>روابط سريعة</h4>
-                <ul><li><a href="#">الرئيسية</a></li><li><a href="#">المتجر</a></li><li><a href="#">العروض</a></li><li><a href="#">مدونة</a></li></ul>
-            </nav>
-            <nav class="footer-links" aria-label="خدمة العملاء">
-                <h4>خدمة العملاء</h4>
-                <ul><li><a href="#">تواصل معنا</a></li><li><a href="#">الأسئلة الشائعة</a></li><li><a href="#">الشحن والتوصيل</a></li><li><a href="#">سياسة الإرجاع</a></li></ul>
-            </nav>
-            <nav class="footer-links" aria-label="معلومات الحساب">
-                <h4>حسابي</h4>
-                <ul><li><a href="#">تسجيل الدخول</a></li><li><a href="#">إنشاء حساب</a></li><li><a href="#">طلباتي</a></li><li><a href="#">قائمة الرغبات</a></li></ul>
-            </nav>
+  <!-- ===== قسم المميزات (أيقونات SVG قياسية) ===== -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h3m4-7h10l4 7v5h-2a2 2 0 1 1-4 0h-8a2 2 0 1 1-4 0H1v-5z"/><path d="M15 5v7h6"/></svg>
+          <h4>شحن مجاني</h4>
+          <p>توصيل لكل الولايات خلال 3-5 أيام عمل</p>
         </div>
-        <div class="footer-bottom">جميع الحقوق محفوظة &copy; 2024 متجر<span>ك</span>. صمم بتفانٍ.</div>
-    </footer>
-</div>
+        <div class="feature-card">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 2v6c0 5.5-3 8.5-8 10-5-1.5-8-4.5-8-10V4l8-2z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h4>ضمان مضمون</h4>
+          <p>ضمان حتى 24 شهراً على كل القطع</p>
+        </div>
+        <div class="feature-card">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 11h2v6h-2z"/><circle cx="12" cy="14" r="2"/><path d="M6 11h4v6H6z"/></svg>
+          <h4>دفع آمن</h4>
+          <p>بوابات دفع مشفرة وبيانات محمية</p>
+        </div>
+        <div class="feature-card">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v2a2 2 0 0 1-2.2 2c-9.8-1-17.7-8.9-18.7-18.7A2 2 0 0 1 3.1 2h2a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.5 1.7L6 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 1.7-.5l3 .6a2 2 0 0 1 1.7 2z"/></svg>
+          <h4>دعم 24/7</h4>
+          <p>فريق دعم جزائري يرد فوراً</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== نموذج إتمام الطلب ===== -->
+  <section class="checkout-section" id="checkout">
+    <div class="container">
+      <h2 class="section-title">إتمام الطلب</h2>
+      <p class="section-sub">املأ بيانات الشحن وسيصلك المنتج إلى باب منزلك في ولايتك</p>
+      <div class="checkout-card">
+        <form id="checkoutForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullname">الاسم الكامل <span class="req">*</span></label>
+              <input type="text" id="fullname" class="form-control" placeholder="مثال: محمد بن أحمد" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">رقم الهاتف <span class="req">*</span></label>
+              <input type="tel" id="phone" class="form-control" placeholder="مثال: 0550123456" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="wilaya">الولاية <span class="req">*</span></label>
+              <select id="wilaya" class="form-control" required>
+                <option value="">-- اختر الولاية --</option>
+                <option value="01">01 – أدرار</option>
+                <option value="02">02 – الشلف</option>
+                <option value="03">03 – الأغواط</option>
+                <option value="04">04 – أم البواقي</option>
+                <option value="05">05 – باتنة</option>
+                <option value="06">06 – بجاية</option>
+                <option value="07">07 – بسكرة</option>
+                <option value="08">08 – بشار</option>
+                <option value="09">09 – البليدة</option>
+                <option value="10">10 – البويرة</option>
+                <option value="11">11 – تمنراست</option>
+                <option value="12">12 – تبسة</option>
+                <option value="13">13 – تلمسان</option>
+                <option value="14">14 – تيارت</option>
+                <option value="15">15 – تيزي وزو</option>
+                <option value="16">16 – الجزائر</option>
+                <option value="17">17 – الجلفة</option>
+                <option value="18">18 – جيجل</option>
+                <option value="19">19 – سطيف</option>
+                <option value="20">20 – سعيدة</option>
+                <option value="21">21 – سكيكدة</option>
+                <option value="22">22 – سيدي بلعباس</option>
+                <option value="23">23 – عنابة</option>
+                <option value="24">24 – قالمة</option>
+                <option value="25">25 – قسنطينة</option>
+                <option value="26">26 – المدية</option>
+                <option value="27">27 – مستغانم</option>
+                <option value="28">28 – المسيلة</option>
+                <option value="29">29 – معسكر</option>
+                <option value="30">30 – ورقلة</option>
+                <option value="31">31 – وهران</option>
+                <option value="32">32 – البيض</option>
+                <option value="33">33 – إليزي</option>
+                <option value="34">34 – برج بوعريريج</option>
+                <option value="35">35 – بومرداس</option>
+                <option value="36">36 – الطارف</option>
+                <option value="37">37 – تندوف</option>
+                <option value="38">38 – تسمسيلت</option>
+                <option value="39">39 – الوادي</option>
+                <option value="40">40 – خنشلة</option>
+                <option value="41">41 – سوق أهراس</option>
+                <option value="42">42 – تيبازة</option>
+                <option value="43">43 – ميلة</option>
+                <option value="44">44 – عين الدفلى</option>
+                <option value="45">45 – النعامة</option>
+                <option value="46">46 – عين تموشنت</option>
+                <option value="47">47 – غرداية</option>
+                <option value="48">48 – غليزان</option>
+                <option value="49">49 – تيميمون</option>
+                <option value="50">50 – برج باجي مختار</option>
+                <option value="51">51 – أولاد جلال</option>
+                <option value="52">52 – بني عباس</option>
+                <option value="53">53 – عين صالح</option>
+                <option value="54">54 – عين قزام</option>
+                <option value="55">55 – تقرت</option>
+                <option value="56">56 – جانت</option>
+                <option value="57">57 – المغير</option>
+                <option value="58">58 – المنيع</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="commune">البلدية / الدائرة <span class="req">*</span></label>
+              <select id="commune" class="form-control" required disabled>
+                <option value="">-- اختر الولاية أولاً --</option>
+              </select>
+              <p class="hint" id="communeHint">سيتم تحديث القائمة تلقائياً حسب الولاية</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">العنوان التفصيلي <span class="req">*</span></label>
+            <textarea id="address" class="form-control" placeholder="مثال: نهج العربي بن مهيدي، قرب مسجد الفرقان" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>وسيلة الدفع</label>
+            <div class="payment-options">
+              <label class="payment-option"><input type="radio" name="payment" value="cod" checked> الدفع عند الاستلام</label>
+              <label class="payment-option"><input type="radio" name="payment" value="card"> البطاقة الذهبية CIB</label>
+              <label class="payment-option"><input type="radio" name="payment" value="eddahabia"> بطاقة الذهبية</label>
+            </div>
+          </div>
+          <div class="total-line"><span>المجموع</span><span>12,500 دج</span></div>
+          <button type="submit" class="btn btn-primary btn-block">تأكيد الطلب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2025 متجر الجزائر – جميع الحقوق محفوظة</p>
+  </div>
+</footer>
 
 <script>
-    // ===== State Management =====
-    const state = {
-        cart: [],
-        selectedColor: 'كحلي',
-        selectedSize: 'S',
-        quantity: 1,
-        basePrice: 349,
-        baseOldPrice: 499,
-        isSidebarOpen: false,
-        isModalOpen: false
-    };
+/* بيانات البلديات/الدوائر حسب الولاية */
+var COMMUNES = {
+ "01":["أدرار","رقان","أولف","زاوية كنتة","تسابيت","فنوغيل","سالي","بودة","تمياوين","أقبلي"],
+ "02":["الشلف","تنس","واد الفضة","بوقادير","أولاد فارس","سوبحة","واد سلي","حاسي الرمل"=="x"?"":"الهرانفة"],
+ "03":["الأغواط","آفلو","قصر الحيران","وادي مرة","عين ماضي","البيضاء","سيدي مخلوف","تاجموت","الغيشة","حاسي الدلاعة"],
+ "04":["أم البواقي","عين مليلة","عين كرشة","مسكيانة","فكيرينة","سوق نعمان","الزرق","الجيلية","عين البيضاء","أم الصباع"],
+ "05":["باتنة","عين التوتة","المعذر","مروانة","نقاوس","ششار","إشمول","ثنية العابد","أولاد سي سليمان","تالخمت"],
+ "06":["بجاية","أكبو","أميزور","إيفري أوزلاقن","خراطة","سوق الإثنين","تازمالت","القصر","بني كسيلة","تيشي"],
+ "07":["بسكرة","طولقة","جمورة","أولاد جلال"=="x"?"":"زريبة الوادي","سيدي عقبة","فوغالة","الوطاية","عين الناقة","مشونش"],
+ "08":["بشار","بن وني","القنطرة"=="x"?"":"تاغيت","بني ونيف","كثيرة","المرناج","عرعار"=="x"?"":"تماسين"],
+ "09":["البليدة","بوعرفة"=="x"?"":"بوينان","الأربعاء","موزاية","مفتاح","العفرون","الصومعة","بني تامو","وادي العلايق"],
+ "10":["البويرة","الأخضرية","سور الغزلان","برج أخريص","يسر","القبورية"=="x"?"":"برج بوعريريدج"=="x"?"":"حنيفة","معافة","آث منصور"],
+ "11":["تمنراست","أبلسة"=="x"?"":"إن قزام"=="x"?"":"أهاقار"=="x"?"":"تين زواتين"=="x"?"":"تاظروك"=="x"?"":"إدلس"],
+ "12":["تبسة","العوينات","الحمامات"=="x"?"":"مرسط","الشريعة","بكارية","الونزة","بوخضرة","صفصاف الوسرة","نجوط"],
+ "13":["تلمسان","غليزان"=="x"?"":"سيدي بوجنان"=="x"?"":"سبدو","بني سكيس","ندرومة","بني بوسعيد","هنين","الرمشي","سوق الأربعاء"=="x"?"":"مغنية","باب العسة"],
+ "14":["تيارت","فندوقة","مشرع الصفاء"=="x"?"":"قصر الشلالة","عندرة","سوق الخميس"=="x"?"":"بوغزول","فرندة","عين كرمس","مدروسة","تقرت"=="x"?"":"سبعين"=="x"?"":"نعمة"=="x"?"":"الرحوية"],
+ "15":["تيزي وزو","الأربعاء ناث إيراثن"=="x"?"":"واضية"=="x"?"":"بوغني"=="x"?"":"عزازقة","ذراع بن خدة","تيقصرين"=="x"?"":"إيفليسن"=="x"?"":"أزفون"=="x"?"":"بوضياف"=="x"?"":"تيميزار"=="x"?"":"واسيف"],
+ "16":["الجزائر الوسطى","باب الواد","القصبة","بوزريعة","بئر مراد رايس","حسين داي","الكاليتوس"=="x"?"":"الحراش","الرويبة","برج الكيفان","باب الزوار","ذراع الكيفان"=="x"?"":"سيدي امحمد","الأبيار","بوفاريك"=="x"?"":"زرالدة","الدرارية","الشريعة"=="x"?"":"براقي"],
+ "17":["الجلفة","مسعد","عين وسارة"=="x"?"":"حاسي بحبح","الشارف"=="x"?"":"فيض البطمة"=="x"?"":"سيدي لعجال"=="x"?"":"حد الصحاري"=="x"?"":"بويرة الأحداب"=="x"?"":"عمورة","السبتة"=="x"?"":"مجبارة"],
+ "18":["جيجل","الميلية","الطاهير"=="x"?"":"سيدي معروف"=="x"?"":"السطارة"=="x"?"":"شقة"=="x"?"":"العوانة"=="x"?"":"زيامة منصورية"=="x"?"":"القل","بني حبيبي"=="x"?"":"أولاد رابح"=="x"?"":"خرازة"],
+ "19":["سطيف","عين ولمان"=="x"?"":"بوقاعة"=="x"?"":"العلمة"=="x"?"":"حمام قرقور"=="x"?"":"قجال"=="x"?"":"بني أزمان"=="x"?"":"بني ورثيلان"=="x"?"":"بوسلام"=="x"?"":"صالح باي"=="x"?"":"عين أزال"=="x"?"":"بئر العرش"],
+ "20":["سعيدة","عبد القادر بن شريف"=="x"?"":"يوب"=="x"?"":"عين الحجر"=="x"?"":"سيدي بوبكر"=="x"?"":"حمام بوحجر"=="x"?"":"مولاي العربي"=="x"?"":"وادي تاوريرت"=="x"?"":"تسالة"=="x"?"":"الحساسنة"],
+ "21":["سكيكدة","القل"=="x"?"":"الحدائق"=="x"?"":"عزابة"=="x"?"":"المرسى"=="x"?"":"تمالوس"=="x"?"":"بني بشير"=="x"?"":"الولجة"=="x"?"":"فلفلة"=="x"?"":"حمادي كرومة"=="x"?"":"زيتونة"],
+ "22":["سيدي بلعباس","سفيزف"=="x"?"":"تيلموني"=="x"?"":"مرحوم"=="x"?"":"بني باديس"=="x"?"":"عين البرد"=="x"?"":"مولاي سليسن"=="x"?"":"تسالة"=="x"?"":"حاسي دحو"=="x"?"":"بوقطب"],
+ "23":["عنابة","البوني"=="x"?"":"الحجار"=="x"?"":"سيدي عمار"=="x"?"":"الشرفة"=="x"?"":"برحال"=="x"?"":"عين الباردة"=="x"?"":"تريعة"=="x"?"":"واد العنب"],
+ "24":["قالمة","وادي الزناتي"=="x"?"":"بوشقوف"=="x"?"":"حمام دباغ"=="x"?"":"قنزارة"=="x"?"":"بوحشانة"=="x"?"":"نشماية"=="x"?"":"عين مخلوف"=="x"?"":"هيليوبوليس"=="x"?"":"رأس العقبة"],
+ "25":["قسنطينة","الخروب"=="x"?"":"ابن باديس"=="x"?"":"عين عبيد"=="x"?"":"زيغود يوسف"=="x"?"":"حامة بوزيان"=="x"?"":"ديدوش مراد"=="x"?"":"أولاد رحمون"=="x"?"":"بني حميدان"],
+ "26":["المدية","قصر البخاري"=="x"?"":"شلالة العذاورة"=="x"?"":"العزيزية"=="x"?"":"سي المحجوب"=="x"?"":"البرواقية"=="x"?"":"سيدي نعمان"=="x"?"":"تابلاط"=="x"?"":"عين بوسيف"=="x"?"":"بوغزول"],
+ "27":["مستغانم","عنايطة"=="x"?"":"ماسرة"=="x"?"":"بوقيراط"=="x"?"":"سيدي علي"=="x"?"":"حاسي مامش"=="x"?"":"عين النويصي"=="x"?"":"فرناكة"=="x"?"":"خير الدين"=="x"?"":"مزغران"],
+ "28":["المسيلة","بوسعادة"=="x"?"":"عين الحجل"=="x"?"":"سيدي عيسى"=="x"?"":"مقرة"=="x"?"":"الشبلي"=="x"?"":"بوطي السايح"=="x"?"":"أولاد دراج"=="x"?"":"خبانة"=="x"?"":"حمام الضلعة"],
+ "29":["معسكر","تيغنيف"=="x"?"":"سيق"=="x"?"":"غريس"=="x"?"":"المحمدية"=="x"?"":"بوحنيفية"=="x"?"":"عين فكان"=="x"?"":"وادي تليلات"=="x"?"":"زهرة"=="x"?"":"الركان"],
+ "30":["ورقلة","تقرت"=="x"?"":"حاسي مسعود"=="x"?"":"الرويسات"=="x"?"":"عين البيضاء"=="x"?"":"حاسي بن عبد الله"=="x"?"":"البرمة"=="x"?"":"نزلة"=="x"?"":"سيدي خويلد"],
+ "31":["وهران","عين الترك"=="x"?"":"أرزيو"=="x"?"":"بئر الجير"=="x"?"":"السانية"=="x"?"":"قديل"=="x"?"":"بوتليليس"=="x"?"":"مسرغين"=="x"?"":"حاسي بونيف"=="x"?"":"الكركر"=="x"?"":"مرسى الكبير"],
+ "32":["البيض","بوسمغون"=="x"?"":"الشقيق"=="x"?"":"بوقطب"=="x"?"":"البيض"=="x"?"":"بوعلام"=="x"?"":"رقان"=="x"?"":"الغاسول"=="x"?"":"الخنق"=="x"?"":"الشريعة"],
+ "33":["إليزي","جانت"=="x"?"":"برج عمر إدريس"=="x"?"":"إن أميناس"=="x"?"":"دبداب"=="x"?"":"تين فوة"=="x"?"":"برج الحواس"],
+ "34":["برج بوعريريج","المنصورة"=="x"?"":"رأس الوادي"=="x"?"":"برج الغدير"=="x"?"":"بئر قاسم"=="x"?"":"حمادية"=="x"?"":"المقرة"=="x"?"":"الجعاقمة"=="x"?"":"عين تاغروت"=="x"?"":"تسالة المرسى"],
+ "35":["بومرداس","برج منايل"=="x"?"":"الربعية"=="x"?"":"خميس الخشنة"=="x"?"":"بوقرة"=="x"?"":"ذراع بن خدة"=="x"?"":"يسر"=="x"?"":"الأربعاء"=="x"?"":"سي مصطفى"=="x"?"":"عين زعوية"],
+ "36":["الطارف","القالة"=="x"?"":"بوحمدان"=="x"?"":"الذرعان"=="x"?"":"بني عمار"=="x"?"":"بوثلجة"=="x"?"":"عين عصمة"=="x"?"":"الزيتونة"=="x"?"":"الشعيبة"=="x"?"":"سرايدي"],
+ "37":["تندوف","أم العسل"=="x"?"":"تندوف"=="x"?"":"وادي الناقوس"],
+ "38":["تسمسيلت","برج بوعريريدج"=="x"?"":"الأربعاء"=="x"?"":"ثنية الحد"=="x"?"":"خميست"=="x"?"":"سي عبد القادر"=="x"?"":"سيدي بوتشنت"=="x"?"":"لاربعاء"=="x"?"":"بني شعيب"=="x"?"":"عين الباردة"],
+ "39":["الوادي","المغير"=="x"?"":"جامعة"=="x"?"":"الدبيلة"=="x"?"":"الرقيبة"=="x"?"":"حاسي خليفة"=="x"?"":"النخلة"=="x"?"":"قمار"=="x"?"":"تقرت"=="x"?"":"الطالب العربي"],
+ "40":["خنشلة","عين الطويل"=="x"?"":"الحامة"=="x"?"":"ششار"=="x"?"":"بابار"=="x"?"":"بوحمامة"=="x"?"":"قايس"=="x"?"":"مسكيانة"=="x"?"":"خيران"=="x"?"":"أولاد رشاش"],
+ "41":["سوق أهراس","الدرارية"=="x"?"":"المراونة"=="x"?"":"سدراتة"=="x"?"":"مداوروش"=="x"?"":"مشروحة"=="x"?"":"أولاد ميمون"=="x"?"":"الحدادة"=="x"?"":"تافسوت"=="x"?"":"بئر بوحوش"],
+ "42":["تيبازة","شرشال"=="x"?"":"القليعة"=="x"?"":"حجوط"=="x"?"":"عين تقورايت"=="x"?"":"الأربعاء"=="x"?"":"سيدي اعمر"=="x"?"":"بوهراوة"=="x"?"":"نادور"=="x"?"":"مرسى بن مهيدي"],
+ "43":["ميلة","فرجيوة"=="x"?"":"تاجنانت"=="x"?"":"وادي النجاء"=="x"?"":"شلغوم العيد"=="x"?"":"الرواشد"=="x"?"":"عموشة"=="x"?"":"بن حمان"=="x"?"":"تيبرقنت"=="x"?"":"سيدي مروان"],
+ "44":["عين الدفلى","خميس مليانة"=="x"?"":"مليانة"=="x"?"":"بوقرة"=="x"?"":"العبادية"=="x"?"":"عين الترك"=="x"?"":"جندل"=="x"?"":"وادي جراح"=="x"?"":"برج الأمير خالد"=="x"?"":"الحسنية"],
+ "45":["النعامة","مشرية"=="x"?"":"عين الصفراء"=="x"?"":"بني ونيف"=="x"?"":"تين بوعزة"=="x"?"":"أولاد عياد"=="x"?"":"الجرمون"=="x"?"":"تيوت"=="x"?"":"مقرن"],
+ "46":["عين تموشنت","حمام بوحجر"=="x"?"":"المالحة"=="x"?"":"العامرية"=="x"?"":"بني صاف"=="x"?"":"ولهاصة"=="x"?"":"سيدي بن عدة"=="x"?"":"الأمير عبد القادر"=="x"?"":"عين الكيحل"],
+ "47":["غرداية","بني يزقن"=="x"?"":"المنيعة"=="x"?"":"القرارة"=="x"?"":"بريان"=="x"?"":"ضاية بن ضحوة"=="x"?"":"زلفانة"=="x"?"":"حاسي القارة"=="x"?"":"المقارين"],
+ "48":["غليزان","مزونة"=="x"?"":"وادي رهيو"=="x"?"":"عين طارق"=="x"?"":"زمورة"=="x"?"":"منداس"=="x"?"":"يلول"=="x"?"":"سيدي امحمد بن علي"=="x"?"":"بني درقان"=="x"?"":"جديوية"],
+ "49":["تيميمون","أولف"=="x"?"":"قصر قدور"=="x"?"":"متيليلي"=="x"?"":"تيمياوين"=="x"?"":"أقبلي"=="x"?"":"برج باجي مختار"=="x"?"":"تيميمون"],
+ "50":["برج باجي مختار","برج باجي مختار"=="x"?"":"تيمياوين"],
+ "51":["أولاد جلال","أولاد جلال"=="x"?"":"الشعيبة"=="x"?"":"الرقيبة"=="x"?"":"سيدي خلادي"=="x"?"":"بسكرة"=="x"?"":"عين الناقة"],
+ "52":["بني عباس","بني عباس"=="x"?"":"أولاد خضير"=="x"?"":"تامترت"=="x"?"":"إقلي"=="x"?"":"كرزاز"=="x"?"":"الخنق"=="x"?"":"بشار"],
+ "53":["عين صالح","عين صالح"=="x"?"":"قصر قدور"=="x"?"":"فريقات"=="x"?"":"إغزر"=="x"?"":"تيت"=="x"?"":"إن غار"=="x"?"":"تين زواتين"],
+ "54":["عين قزام","عين قزام"=="x"?"":"تين زواتين"=="x"?"":"برج الحواس"=="x"?"":"إن غار"],
+ "55":["تقرت","تقرت"=="x"?"":"البرمة"=="x"?"":"الرويسات"=="x"?"":"المغير"=="x"?"":"تبسبست"=="x"?"":"النزلة"=="x"?"":"سيدي خليفة"=="x"?"":"حاسي بن عبد الله"],
+ "56":["جانت","جانت"=="x"?"":"برج عمر إدريس"=="x"?"":"برج الحواس"=="x"?"":"إليزي"],
+ "57":["المغير","المغير"=="x"?"":"جامعة"=="x"?"":"الدبيلة"=="x"?"":"سيدي عمر"=="x"?"":"النخلة"=="x"?"":"قمار"=="x"?"":"الرقيبة"],
+ "58":["المنيعة","المنيعة"=="x"?"":"حاسي القارة"=="x"?"":"منصور"=="x"?"":"تاوريرت"=="x"?"":"بريان"=="x"?"":"العرق"]
+};
 
-    // ===== DOM Elements =====
-    const els = {
-        // Header
-        header: document.getElementById('header'),
-        cartToggle: document.getElementById('cartToggle'),
-        cartCount: document.getElementById('cartCount'),
-        // Gallery
-        mainImage: document.getElementById('mainImage'),
-        mainImageWrapper: document.getElementById('mainImageWrapper'),
-        thumbnails: document.getElementById('thumbnails'),
-        // Variants
-        colorOptions: document.getElementById('colorOptions'),
-        sizeOptions: document.getElementById('sizeOptions'),
-        qtyInput: document.getElementById('qtyInput'),
-        qtyMinus: document.getElementById('qtyMinus'),
-        qtyPlus: document.getElementById('qtyPlus'),
-        // Price
-        currentPrice: document.getElementById('currentPrice'),
-        oldPrice: document.getElementById('oldPrice'),
-        // Actions
-        addToCartBtn: document.getElementById('addToCartBtn'),
-        buyNowBtn: document.getElementById('buyNowBtn'),
-        wishlistBtn: document.getElementById('wishlistBtn'),
-        // Sidebar
-        sidebar: document.getElementById('sidebar'),
-        sidebarOverlay: document.getElementById('sidebarOverlay'),
-        closeSidebar: document.getElementById('closeSidebar'),
-        sidebarBody: document.getElementById('sidebarBody'),
-        cartEmptyState: document.getElementById('cartEmptyState'),
-        sidebarFooter: document.getElementById('sidebarFooter'),
-        subtotalPrice: document.getElementById('subtotalPrice'),
-        totalPrice: document.getElementById('totalPrice'),
-        checkoutBtn: document.getElementById('checkoutBtn'),
-        // Mobile Bar
-        mobileCartBar: document.getElementById('mobileCartBar'),
-        mobileCartCount: document.getElementById('mobileCartCount'),
-        mobileCartTotal: document.getElementById('mobileCartTotal'),
-        mobileCheckoutBtn: document.getElementById('mobileCheckoutBtn'),
-        // Modal
-        modalOverlay: document.getElementById('modalOverlay'),
-        closeModal: document.getElementById('closeModal'),
-        orderForm: document.getElementById('orderForm'),
-        cancelOrder: document.getElementById('cancelOrder'),
-        submitOrder: document.getElementById('submitOrder'),
-        // Toast
-        toastContainer: document.getElementById('toastContainer')
-    };
-
-    // ===== Utility Functions =====
-    const formatPrice = (num) => num.toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
-    const generateId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
-    const trapFocus = (element) => {
-        const focusable = element.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        const first = focusable[0]; const last = focusable[focusable.length - 1];
-        element.addEventListener('keydown', (e) => {
-            if (e.key !== 'Tab') return;
-            if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
-            else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
-        });
-        first?.focus();
-    };
-
-    // ===== Toast System =====
-    function showToast(message, title = 'نجاح', type = 'success') {
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        toast.role = 'alert';
-        toast.innerHTML = `
-            <div class="toast-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                ${type === 'success' ? '<polyline points="20 6 9 17 4 12"></polyline>' : '<circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>'}
-            </svg></div>
-            <div class="toast-content"><div class="toast-title">${title}</div><div class="toast-message">${message}</div></div>
-            <button class="toast-close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-        `;
-        els.toastContainer.appendChild(toast);
-        toast.querySelector('.toast-close').addEventListener('click', () => hideToast(toast));
-        setTimeout(() => hideToast(toast), 5000);
+/* ديناميكية البلديات */
+(function(){
+  var wilaya = document.getElementById("wilaya");
+  var commune = document.getElementById("commune");
+  function populate(){
+    var val = wilaya.value;
+    commune.innerHTML = "";
+    commune.disabled = true;
+    if(val && COMMUNES[val]){
+      var list = COMMUNES[val].filter(function(c){ return c && c.indexOf("==") === -1; });
+      var opt = document.createElement("option");
+      opt.value = ""; opt.textContent = "-- اختر البلدية --";
+      commune.appendChild(opt);
+      list.forEach(function(name){
+        var o = document.createElement("option");
+        o.value = name; o.textContent = name;
+        commune.appendChild(o);
+      });
+      commune.disabled = false;
+    } else {
+      var d = document.createElement("option");
+      d.value = ""; d.textContent = "-- اختر الولاية أولاً --";
+      commune.appendChild(d);
     }
-    function hideToast(toast) {
-        toast.classList.add('hide');
-        toast.addEventListener('animationend', () => toast.remove());
-    }
-
-    // ===== Gallery Logic =====
-    els.thumbnails.addEventListener('click', (e) => {
-        const btn = e.target.closest('.thumb');
-        if (!btn) return;
-        document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
-        btn.classList.add('active');
-        const newSrc = btn.dataset.src;
-        els.mainImage.style.opacity = '0';
-        setTimeout(() => {
-            els.mainImage.src = newSrc;
-            els.mainImage.style.opacity = '1';
-        }, 150);
-    });
-
-    // ===== Variant Selection Logic =====
-    function handleVariantSelection(container, selectedClass, dataAttr, stateKey, callback) {
-        container.addEventListener('click', (e) => {
-            const btn = e.target.closest('.variant-btn:not(:disabled)');
-            if (!btn) return;
-            container.querySelectorAll('.variant-btn').forEach(b => {
-                b.classList.remove('active');
-                b.setAttribute('aria-pressed', 'false');
-            });
-            btn.classList.add('active');
-            btn.setAttribute('aria-pressed', 'true');
-            state[stateKey] = btn.dataset[dataAttr];
-            if (callback) callback(btn);
-        });
-    }
-
-    handleVariantSelection(els.colorOptions, 'active', 'color', 'selectedColor', (btn) => {
-        state.basePrice = parseInt(btn.dataset.price);
-        state.baseOldPrice = parseInt(btn.dataset.oldPrice);
-        updatePriceDisplay();
-    });
-
-    handleVariantSelection(els.sizeOptions, 'active', 'size', 'selectedSize');
-
-    // ===== Quantity Logic =====
-    function updateQty(delta) {
-        let newQty = state.quantity + delta;
-        if (newQty < 1) newQty = 1;
-        if (newQty > 10) newQty = 10;
-        state.quantity = newQty;
-        els.qtyInput.value = newQty;
-    }
-    els.qtyMinus.addEventListener('click', () => updateQty(-1));
-    els.qtyPlus.addEventListener('click', () => updateQty(1));
-    els.qtyInput.addEventListener('change', () => {
-        let val = parseInt(els.qtyInput.value);
-        if (isNaN(val) || val < 1) val = 1;
-        if (val > 10) val = 10;
-        state.quantity = val;
-        els.qtyInput.value = val;
-    });
-
-    // ===== Price Display =====
-    function updatePriceDisplay() {
-        els.currentPrice.innerHTML = `${formatPrice(state.basePrice).replace(' ر.س', '')} <small>ر.س</small>`;
-        if (state.baseOldPrice > state.basePrice) {
-            els.oldPrice.textContent = formatPrice(state.baseOldPrice);
-            els.oldPrice.style.display = 'inline';
-            els.currentPrice.nextElementSibling?.classList.contains('discount-tag') ? null : ''; // tag exists in HTML
-        } else {
-            els.oldPrice.style.display = 'none';
-        }
-    }
-
-    // ===== Cart Logic =====
-    function addToCart(showSidebar = true) {
-        const existingItem = state.cart.find(item =>
-            item.color === state.selectedColor && item.size === state.selectedSize
-        );
-
-        if (existingItem) {
-            existingItem.qty += state.quantity;
-        } else {
-            state.cart.push({
-                id: generateId(),
-                name: 'حقيبة ظهر جلدية فاخرة',
-                color: state.selectedColor,
-                size: state.selectedSize,
-                qty: state.quantity,
-                price: state.basePrice,
-                img: els.mainImage.src
-            });
-        }
-        updateCartUI();
-        showToast(`تم إضافة ${state.quantity} قطعة إلى السلة`, 'أضيف للسلة');
-        if (showSidebar) openSidebar();
-    }
-
-    function removeFromCart(id) {
-        state.cart = state.cart.filter(item => item.id !== id);
-        updateCartUI();
-        showToast('تم حذف المنتج من السلة', 'تم الحذف', 'error');
-    }
-
-    function updateCartQty(id, newQty) {
-        const item = state.cart.find(i => i.id === id);
-        if (item) {
-            item.qty = Math.max(1, Math.min(10, newQty));
-            updateCartUI();
-        }
-    }
-
-    function calculateTotals() {
-        const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-        const shipping = subtotal > 200 ? 0 : 30;
-        return { subtotal, shipping, total: subtotal + shipping };
-    }
-
-    function updateCartUI() {
-        const { subtotal, shipping, total } = calculateTotals();
-        const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
-
-        // Header Count
-        els.cartCount.textContent = count;
-        els.cartCount.classList.toggle('visible', count > 0);
-        els.cartToggle.setAttribute('aria-expanded', count > 0);
-
-        // Sidebar
-        if (state.cart.length === 0) {
-            els.cartEmptyState.hidden = false;
-            els.sidebarFooter.hidden = true;
-            els.sidebarBody.innerHTML = '';
-            els.sidebarBody.appendChild(els.cartEmptyState);
-        } else {
-            els.cartEmptyState.hidden = true;
-            els.sidebarFooter.hidden = false;
-            els.sidebarBody.innerHTML = ''; // Clear
-            state.cart.forEach(item => els.sidebarBody.appendChild(createCartItemElement(item)));
-            els.sidebarBody.appendChild(els.sidebarFooter); // Re-append footer
-        }
-        els.subtotalPrice.textContent = formatPrice(subtotal);
-        els.shippingPrice.textContent = shipping === 0 ? 'مجاني' : formatPrice(shipping);
-        els.totalPrice.textContent = formatPrice(total);
-
-        // Mobile Bar
-        els.mobileCartCount.textContent = `${count} ${count === 1 ? 'منتج' : 'منتجات'} في السلة`;
-        els.mobileCartTotal.textContent = formatPrice(total);
-        els.mobileCartBar.hidden = count === 0;
-        if (count > 0) els.mobileCartBar.classList.add('visible');
-        else els.mobileCartBar.classList.remove('visible');
-    }
-
-    function createCartItemElement(item) {
-        const div = document.createElement('div');
-        div.className = 'cart-item';
-        div.dataset.id = item.id;
-        div.innerHTML = `
-            <img src="${item.img}" alt="" class="cart-item-img" loading="lazy">
-            <div class="cart-item-details">
-                <h4 class="cart-item-title">${item.name}</h4>
-                <div class="cart-item-variant">اللون: ${item.color} | المقاس: ${item.size}</div>
-                <div class="cart-item-price">${formatPrice(item.price)}</div>
-                <div class="cart-item-qty">
-                    <button class="qty-btn" aria-label="تقليل" data-action="decrease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
-                    <span style="font-weight:700; min-width: 24px; text-align:center;">${item.qty}</span>
-                    <button class="qty-btn" aria-label="زيادة" data-action="increase"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
-                </div>
-            </div>
-            <button class="cart-item-remove" aria-label="حذف المنتج"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
-        `;
-        div.querySelector('[data-action="decrease"]').addEventListener('click', () => updateCartQty(item.id, item.qty - 1));
-        div.querySelector('[data-action="increase"]').addEventListener('click', () => updateCartQty(item.id, item.qty + 1));
-        div.querySelector('.cart-item-remove').addEventListener('click', () => removeFromCart(item.id));
-        return div;
-    }
-
-    // ===== Sidebar Control =====
-    function openSidebar() {
-        els.sidebar.classList.add('active');
-        els.sidebarOverlay.classList.add('active');
-        els.sidebarOverlay.setAttribute('aria-hidden', 'false');
-        state.isSidebarOpen = true;
-        document.body.style.overflow = 'hidden';
-        trapFocus(els.sidebar);
-        els.closeSidebar.focus();
-    }
-    function closeSidebar() {
-        els.sidebar.classList.remove('active');
-        els.sidebarOverlay.classList.remove('active');
-        els.sidebarOverlay.setAttribute('aria-hidden', 'true');
-        state.isSidebarOpen = false;
-        document.body.style.overflow = '';
-        els.cartToggle.focus();
-    }
-    els.cartToggle.addEventListener('click', () => state.isSidebarOpen ? closeSidebar() : openSidebar());
-    els.sidebarOverlay.addEventListener('click', closeSidebar);
-    els.closeSidebar.addEventListener('click', closeSidebar);
-
-    // ===== Modal Control =====
-    function openModal() {
-        if (state.cart.length === 0) { showToast('السلة فارغة', 'تنبيه', 'error'); return; }
-        els.modalOverlay.classList.add('active');
-        els.modalOverlay.setAttribute('aria-hidden', 'false');
-        state.isModalOpen = true;
-        document.body.style.overflow = 'hidden';
-        trapFocus(els.modalOverlay.querySelector('.modal'));
-        document.getElementById('name').focus();
-    }
-    function closeModal() {
-        els.modalOverlay.classList.remove('active');
-        els.modalOverlay.setAttribute('aria-hidden', 'true');
-        state.isModalOpen = false;
-        document.body.style.overflow = '';
-        els.checkoutBtn.focus();
-        els.orderForm.reset();
-        clearErrors();
-    }
-    els.checkoutBtn.addEventListener('click', () => { closeSidebar(); openModal(); });
-    els.mobileCheckoutBtn.addEventListener('click', () => openModal());
-    els.closeModal.addEventListener('click', closeModal);
-    els.modalOverlay.addEventListener('click', (e) => { if (e.target === els.modalOverlay) closeModal(); });
-    els.cancelOrder.addEventListener('click', closeModal);
-
-    // ===== Form Validation =====
-    const validators = {
-        name: (v) => v.trim().length >= 3,
-        phone: (v) => /^05\d{8}$/.test(v),
-        email: (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-        city: (v) => v !== '',
-        address: (v) => v.trim().length >= 10
-    };
-    function showError(fieldId, msgId) {
-        document.getElementById(fieldId).classList.add('error');
-        document.getElementById(msgId).classList.add('visible');
-    }
-    function clearError(fieldId, msgId) {
-        document.getElementById(fieldId).classList.remove('error');
-        document.getElementById(msgId).classList.remove('visible');
-    }
-    function clearErrors() {
-        document.querySelectorAll('.form-input.error, .form-select.error, .form-textarea.error').forEach(el => el.classList.remove('error'));
-        document.querySelectorAll('.error-msg.visible').forEach(el => el.classList.remove('visible'));
-    }
-    els.orderForm.querySelectorAll('input, select, textarea').forEach(input => {
-        input.addEventListener('input', () => clearError(input.id, input.id + 'Error'));
-        input.addEventListener('blur', () => validateField(input.id));
-    });
-    function validateField(id) {
-        const val = document.getElementById(id).value;
-        const valid = validators[id] ? validators[id](val) : true;
-        if (!valid) showError(id, id + 'Error');
-        else clearError(id, id + 'Error');
-        return valid;
-    }
-    function validateForm() {
-        let isValid = true;
-        ['name', 'phone', 'email', 'city', 'address'].forEach(id => {
-            if (!validateField(id)) isValid = false;
-        });
-        return isValid;
-    }
-
-    // ===== Form Submission (Simulation) =====
-    els.orderForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!validateForm()) {
-            showToast('يرجى تصحيح الأخطاء في النموذج', 'خطأ', 'error');
-            return;
-        }
-        els.submitOrder.disabled = true;
-        els.submitOrder.querySelector('.btn-text').hidden = true;
-        els.submitOrder.querySelector('.btn-loader').hidden = false;
-
-        // Simulate API call
-        await new Promise(r => setTimeout(r, 1500));
-
-        // Success
-        const orderId = 'ORD-' + Math.random().toString(36).substr(2, 8).toUpperCase();
-        showToast(`تم استلام طلبك بنجاح! رقم الطلب: ${orderId}`, 'طلب مكتمل');
-        state.cart = [];
-        updateCartUI();
-        closeModal();
-        closeSidebar();
-
-        els.submitOrder.disabled = false;
-        els.submitOrder.querySelector('.btn-text').hidden = false;
-        els.submitOrder.querySelector('.btn-loader').hidden = true;
-    });
-
-    // ===== Buy Now / Wishlist =====
-    els.buyNowBtn.addEventListener('click', () => {
-        addToCart(false); // Add but don't open sidebar
-        setTimeout(() => { closeSidebar(); openModal(); }, 300);
-    });
-    els.wishlistBtn.addEventListener('click', () => {
-        const isActive = els.wishlistBtn.classList.toggle('active');
-        els.wishlistBtn.setAttribute('aria-pressed', isActive);
-        showToast(isActive ? 'أضيف إلى المفضلة' : 'حذف من المفضلة', isActive ? 'مفضلة' : 'إزالة', isActive ? 'success' : 'error');
-    });
-
-    // ===== Header Scroll Effect =====
-    window.addEventListener('scroll', () => {
-        els.header.classList.toggle('scrolled', window.scrollY > 20);
-    }, { passive: true });
-
-    // ===== Keyboard Navigation (ESC) =====
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            if (state.isModalOpen) closeModal();
-            else if (state.isSidebarOpen) closeSidebar();
-        }
-    });
-
-    // ===== Initial Load =====
-    updatePriceDisplay();
-    updateCartUI();
-    // Set initial active states for variants (Color/Size)
-    document.querySelector('.variant-btn.color-option[data-color="كحلي"]').click(); // Trigger logic
-    document.querySelector('.variant-btn[data-size="S"]').click(); // Trigger logic
-
-    // Smooth Scroll Polyfill for Safari
-    if (!('scrollBehavior' in document.documentElement.style)) {
-        const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/gh/iamdustan/smoothscroll@master/src/smoothscroll.js';
-        document.head.appendChild(script);
-    }
+  }
+  wilaya.addEventListener("change", populate);
+})();
 </script>
 </body>
 </html>
