@@ -50,7 +50,7 @@ GROQ_MODELS = [
 ]
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-GITHUB_REPO = os.getenv("GITHUB_REPO", "").strip()  # username/repo
+GITHUB_REPO = os.getenv("GITHUB_REPO", "").strip()
 GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "dev").strip()
 
 PROBE_INTERVAL_HOURS = float(os.getenv("PROBE_INTERVAL_HOURS", "12"))
@@ -368,16 +368,34 @@ async def call_provider_direct(provider: str, messages: list, context=None, max_
         try:
             r = await _post_chat(provider, model, messages, max_tokens=max_tokens)
             body = r.text
-            if r.status_code < 400:
-                data = r.json()
-                return data["choices"][0]["message"]["content"]
-            last_err = f"{model}: HTTP {r.status_code} {body[:160]}"
-            if r.status_code in (400, 404, 429, 500, 502, 503) or _is_quota_or_rate_error(r.status_code, body):
+            if r.status_code >= 400:
+                last_err = f"{model}: HTTP {r.status_code} {body[:160]}"
+                if r.status_code in (400, 404, 429, 500, 502, 503) or _is_quota_or_rate_error(r.status_code, body):
+                    continue
+                raise RuntimeError(last_err)
+
+            data = r.json()
+
+            if not isinstance(data, dict) or "choices" not in data:
+                last_err = f"{model}: استجابة بدون choices -> {str(data)[:160]}"
                 continue
-            raise RuntimeError(last_err)
+
+            choice = data["choices"][0]
+            msg_obj = choice.get("message", {})
+            content = msg_obj.get("content")
+
+            if not content:
+                content = msg_obj.get("reasoning") or choice.get("text") or ""
+            if not content:
+                last_err = f"{model}: محتوى فارغ (content=None)"
+                continue
+
+            return content
+
         except Exception as e:
             last_err = f"{model}: {e}"
             continue
+
     raise RuntimeError(f"كل نماذج {provider} فشلت: {last_err}")
 
 
@@ -818,6 +836,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     save_state()
     await save_checkpoint_to_github("Plan finished")
     await msg.reply_text("🏁 اكتملت الخطة وتوقف النظام بانتظار أوامرك.")
+
 
 # ============================================================
 # 11. الأزرار التفاعلية
