@@ -23,20 +23,31 @@ import httpx
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip()
-
-OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip()
-OPENROUTER_MODELS = [
+GEMINI_MODELS = [
     m.strip()
     for m in os.getenv(
-        "OPENROUTER_MODELS",
-        "deepseek/deepseek-chat,qwen/qwen-2.5-coder-32b-instruct,meta-llama/llama-3.3-70b-instruct:free",
+        "GEMINI_MODELS",
+        "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash-lite,gemini-4-hydrogen,gemma-4",
     ).split(",")
     if m.strip()
 ]
 
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip()
+OPENROUTER_MODELS = [
+    m.strip()
+    for m in os.getenv("OPENROUTER_MODELS", "openrouter/free").split(",")
+    if m.strip()
+]
+
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+GROQ_MODELS = [
+    m.strip()
+    for m in os.getenv(
+        "GROQ_MODELS",
+        "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b",
+    ).split(",")
+    if m.strip()
+]
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 GITHUB_REPO = os.getenv("GITHUB_REPO", "").strip()  # username/repo
@@ -52,7 +63,7 @@ PROVIDERS = {
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "key": GEMINI_API_KEY,
-        "model": GEMINI_MODEL,
+        "models": GEMINI_MODELS,
     },
     "openrouter": {
         "url": "https://openrouter.ai/api/v1/chat/completions",
@@ -62,7 +73,7 @@ PROVIDERS = {
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
         "key": GROQ_API_KEY,
-        "model": GROQ_MODEL,
+        "models": GROQ_MODELS,
     },
 }
 
@@ -76,7 +87,7 @@ STATE_FILE = "runtime_state.json"
 STATE = {
     "admin_chat_id": None,
     "roles": dict(ORIGINAL_ROLES),
-    "temp_substitutions": {},  # role -> {"from": prov, "to": prov, "since": ts}
+    "temp_substitutions": {},
     "provider_status": {
         "gemini": {"ok": True, "error": "", "next_probe": 0},
         "openrouter": {"ok": True, "error": "", "next_probe": 0},
@@ -84,7 +95,7 @@ STATE = {
     },
     "unreviewed_tasks": [],
     "interrupted_workload": [],
-    "system_state": "idle",  # idle | running | paused_quota | resuming
+    "system_state": "idle",
     "auto_resume": True,
 }
 
@@ -175,7 +186,7 @@ async def notify_admin(context_or_app, text: str, reply_markup=None):
 
 
 # ============================================================
-# 4. GitHub API (httpx فقط، بدون مكتبات إضافية)
+# 4. GitHub API
 # ============================================================
 GH_API = "https://api.github.com"
 
@@ -196,14 +207,12 @@ async def gh_ensure_branch():
     if not gh_ready():
         return
     async with httpx.AsyncClient(timeout=30) as client:
-        # جلب SHA الخاص بالفرع الافتراضي
         r = await client.get(
             f"{GH_API}/repos/{GITHUB_REPO}/git/ref/heads/{GITHUB_BRANCH}",
             headers=gh_headers(),
         )
         if r.status_code == 200:
             return
-        # إن لم يوجد الفرع، ننشئه من الفرع الافتراضي
         repo_info = await client.get(
             f"{GH_API}/repos/{GITHUB_REPO}", headers=gh_headers()
         )
@@ -305,7 +314,7 @@ async def save_checkpoint_to_github(message: str):
 
 
 # ============================================================
-# 5. قراءة الروابط عبر Jina Reader
+# 5. قراءة الروابط
 # ============================================================
 async def fetch_url_text(url: str) -> str:
     try:
@@ -319,7 +328,7 @@ async def fetch_url_text(url: str) -> str:
 
 
 # ============================================================
-# 6. استدعاء النماذج وإدارة التوقف
+# 6. استدعاء النماذج
 # ============================================================
 async def _post_chat(provider: str, model: str, messages: list, max_tokens=None):
     prov = PROVIDERS[provider]
@@ -354,32 +363,22 @@ async def call_provider_direct(provider: str, messages: list, context=None, max_
     if not prov.get("key") or "ضع_" in prov.get("key", ""):
         raise RuntimeError(f"مفتاح {provider} غير مهيأ")
 
-    if provider == "openrouter":
-        last_err = ""
-        for model in prov["models"]:
-            try:
-                r = await _post_chat("openrouter", model, messages, max_tokens=max_tokens)
-                body = r.text
-                if r.status_code < 400:
-                    data = r.json()
-                    return data["choices"][0]["message"]["content"]
-                last_err = f"{model}: HTTP {r.status_code} {body[:160]}"
-                # إذا كان خطأ نموذج غير متوفر أو حد، نجرب النموذج التالي داخل OpenRouter
-                if r.status_code in (400, 404, 429, 500, 502, 503) or _is_quota_or_rate_error(r.status_code, body):
-                    continue
-                raise RuntimeError(last_err)
-            except Exception as e:
-                last_err = f"{model}: {e}"
+    last_err = ""
+    for model in prov["models"]:
+        try:
+            r = await _post_chat(provider, model, messages, max_tokens=max_tokens)
+            body = r.text
+            if r.status_code < 400:
+                data = r.json()
+                return data["choices"][0]["message"]["content"]
+            last_err = f"{model}: HTTP {r.status_code} {body[:160]}"
+            if r.status_code in (400, 404, 429, 500, 502, 503) or _is_quota_or_rate_error(r.status_code, body):
                 continue
-        raise RuntimeError(f"كل نماذج OpenRouter فشلت: {last_err}")
-
-    model = prov["model"]
-    r = await _post_chat(provider, model, messages, max_tokens=max_tokens)
-    body = r.text
-    if r.status_code < 400:
-        data = r.json()
-        return data["choices"][0]["message"]["content"]
-    raise RuntimeError(f"HTTP {r.status_code}: {body[:300]}")
+            raise RuntimeError(last_err)
+        except Exception as e:
+            last_err = f"{model}: {e}"
+            continue
+    raise RuntimeError(f"كل نماذج {provider} فشلت: {last_err}")
 
 
 async def call_role(role: str, messages: list, context=None, max_tokens=None) -> str:
@@ -406,7 +405,6 @@ async def handle_provider_down(provider: str, role: str, reason: str, context=No
     save_state()
 
     if provider == "openrouter":
-        # حفظ فوري + منع أي استبدال تلقائي
         await save_checkpoint_to_github("OpenRouter down: auto-save all work")
         msg = (
             f"⚠️ توقف OpenRouter (المشرف البرمجي)\n"
@@ -418,7 +416,6 @@ async def handle_provider_down(provider: str, role: str, reason: str, context=No
         await notify_admin(context, msg)
         return
 
-    # Gemini أو Groq: عرض أزرار اختيار بديل مؤقت
     if not was_ok:
         return
     candidates = [p for p in ("gemini", "openrouter", "groq") if p != provider]
@@ -458,7 +455,7 @@ async def probe_provider(provider: str) -> bool:
 
 
 # ============================================================
-# 7. الفحص الدوري كل 12 ساعة والاستئناف الهجين
+# 7. الفحص الدوري والاستئناف
 # ============================================================
 async def probe_and_resume_loop(app):
     await asyncio.sleep(15)
@@ -485,7 +482,6 @@ async def probe_and_resume_loop(app):
 
 
 async def on_provider_recovered(provider: str, app):
-    # إرجاع أي دور كان مستبدلاً من هذا المزود
     restored_roles = []
     for role, info in list(STATE["temp_substitutions"].items()):
         if info.get("from") == provider:
@@ -510,7 +506,6 @@ async def resume_interrupted_workload(app):
     STATE["system_state"] = "resuming"
     save_state()
     try:
-        # 1) مراجعة مهام العامل غير المراجعة إذا كان OpenRouter متاحاً
         if STATE["provider_status"]["openrouter"]["ok"] and STATE["unreviewed_tasks"]:
             await notify_admin(app, f"🔎 مراجعة {len(STATE['unreviewed_tasks'])} مهمة غير مراجعة...")
             remaining = []
@@ -550,7 +545,6 @@ async def resume_interrupted_workload(app):
             STATE["unreviewed_tasks"] = remaining
             save_state()
 
-        # 2) إكمال المهام الموقوفة من نفس الخطة
         if STATE["interrupted_workload"]:
             await notify_admin(app, f"▶️ استئناف {len(STATE['interrupted_workload'])} مهمة موقوفة...")
             work = list(STATE["interrupted_workload"])
@@ -700,11 +694,11 @@ async def cmd_status(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def cmd_replace(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if len(context.args) < 3:
         await update.message.reply_text(
-            "الاستخدام: /replace <role> <provider> <model>\n"
-            "مثال: /replace supervisor openrouter qwen/qwen-2.5-coder-32b-instruct"
+            "الاستخدام: /replace <role> <provider> <model1,model2,...>\n"
+            "مثال: /replace supervisor openrouter deepseek/deepseek-chat,qwen/qwen-2.5-coder-32b-instruct"
         )
         return
-    role, provider, model = context.args[0], context.args[1], " ".join(context.args[2:])
+    role, provider, models_str = context.args[0], context.args[1], ",".join(context.args[2:])
     if role not in ORIGINAL_ROLES:
         await update.message.reply_text("الدور: manager / supervisor / worker")
         return
@@ -712,14 +706,11 @@ async def cmd_replace(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("المزود: gemini / openrouter / groq")
         return
     STATE["roles"][role] = provider
-    if provider == "openrouter":
-        PROVIDERS["openrouter"]["models"] = [model]
-    else:
-        PROVIDERS[provider]["model"] = model
+    PROVIDERS[provider]["models"] = [m.strip() for m in models_str.split(",") if m.strip()]
     STATE["provider_status"][provider]["ok"] = True
     STATE["temp_substitutions"].pop(role, None)
     save_state()
-    await update.message.reply_text(f"✅ تم تعيين {role} -> {provider} ({model})")
+    await update.message.reply_text(f"✅ تم تعيين {role} -> {provider} ({models_str})")
 
 
 async def cmd_autoresume(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -731,7 +722,7 @@ async def cmd_autoresume(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 # ============================================================
-# 10. معالجة الرسائل والمهام
+# 10. معالجة الرسائل
 # ============================================================
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     STATE["admin_chat_id"] = update.effective_chat.id
@@ -740,13 +731,11 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     user_content = msg.text or msg.caption or ""
 
-    # رابط
     if user_content.startswith("http"):
         await msg.reply_text("🌐 جاري قراءة الرابط...")
         page = await fetch_url_text(user_content)
         user_content = f"محتوى الرابط ({user_content}):\n{page}\n\nطلب المستخدم: {user_content}"
 
-    # ملف
     if msg.document:
         f = await msg.document.get_file()
         raw = bytes(await f.download_as_bytearray())
@@ -759,7 +748,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 + base64.b64encode(raw).decode()[:15000]
             )
 
-    # صورة
     image_b64 = None
     if msg.photo:
         f = await msg.photo[-1].get_file()
@@ -831,7 +819,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await save_checkpoint_to_github("Plan finished")
     await msg.reply_text("🏁 اكتملت الخطة وتوقف النظام بانتظار أوامرك.")
 
-
 # ============================================================
 # 11. الأزرار التفاعلية
 # ============================================================
@@ -851,7 +838,6 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await q.message.reply_text("⏸️ تم الإيقاف المؤقت حتى عودة المزود.")
     elif data.startswith("sub:"):
         parts = data.split(":")
-        # sub:<role>:<down_provider>:<candidate>
         if len(parts) == 4:
             _, role, down_provider, cand = parts
             STATE["roles"][role] = cand
