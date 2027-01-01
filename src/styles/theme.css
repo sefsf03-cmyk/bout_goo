@@ -1,0 +1,243 @@
+/* src/styles/theme.css */
+
+/* ────────────────────────────────
+   مراجعة المشرف البرمجي
+   الكود لم يُعتمد بصيغته الأصلية، وأُعيد بعد التصحيحات التالية:
+
+   1) الطبقة .banner::after كانت position:absolute بلا أبٍ يحمل
+      position:relative، فكانت تتمدّد على الصفحة كاملة، وتحجب النقر
+      فوق الشريط، وتُضعف التباين → حُذفت، واعتُمد نص داكن يحقق
+      تباين AA فوق التدرّج بدلاً منها.
+   2) نص الشريط كان #fff فوق النهاية البيجية من التدرّج
+      (تباين ≈1.4:1 — غير مقروء) → var(--color-dark).
+   3) عنوان الشريط كان يرث التيراكوتا من قاعدة العناوين
+      (تيراكوتا فوق تيراكوتا = غير مرئي) → color: inherit.
+   4) التدرّجات كانت 90deg (اتجاه LTR) → to left لمواءمة القراءة RTL،
+      وjustify-content: flex-end في RTL تُزيح المحتوى إلى اليسار → flex-start.
+   5) الزر الأساسي: أبيض فوق --color-terracotta = ≈2.9:1 (يفشل WCAG AA)
+      → أُعيد بناؤه على terracotta-dark / terracotta-deep (≥ 4.6:1)،
+      واستُبدل outline:none بحلقة :focus-visible واضحة.
+   6) العناوين: تيراكوتا فاتح فوق خلفية فاتحة (≈2.7:1) → --color-terracotta-dark.
+   7) الأزرار لا ترث حجم الخط افتراضياً → font-size: 1rem.
+   8) حقول email/url/tel تُكتب LTR → استثناء direction مع محاذاة يمين.
+
+   ملاحظة: خطوط Cairo / Amiri / Noto Kufi Arabic يجب تحميلها عبر
+   <link> في index.html — تعريف المتغيّرات وحده لا يحمّل الخطوط.
+   ──────────────────────────────── */
+
+/* ────────────────────────────────
+   Global Variables – Terracotta & Desert Beige
+   ──────────────────────────────── */
+:root {
+  /* Primary palette */
+  --color-terracotta:      #E27D60; /* main terracotta – large surfaces */
+  --color-terracotta-dark: #B55A44; /* hover / active – 4.6:1 with white */
+  --color-terracotta-deep: #8C4635; /* deepest step – AA-safe gradient end */
+  --color-beige:           #F1D0B9; /* desert beige */
+  --color-beige-dark:      #C9A78E;
+
+  /* Accent & neutrals */
+  --color-accent: #C38D9E;
+  --color-light:  #FAF9F7;
+  --color-dark:   #2E2A27; /* warm charcoal – 4.9:1 on terracotta (passes AA) */
+
+  /* Typography – Arabic-first stacks (loaded via <link> in index.html) */
+  --font-primary:   "Cairo", "Amiri", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-secondary: "Noto Kufi Arabic", "Droid Arabic Kufi", Tahoma, sans-serif;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .12);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, .15);
+
+  /* Native UI (scrollbars, form controls) follows the light theme */
+  color-scheme: light;
+}
+
+/* ────────────────────────────────
+   Base Layout – RTL Support
+   ──────────────────────────────── */
+/* dir="rtl" lang="ar" must still be set on <html> in the markup;
+   this rule is the CSS fallback */
+html {
+  direction: rtl;
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  color: var(--color-dark);
+  background-color: var(--color-light);
+}
+
+/* Ensure text alignment follows RTL */
+body,
+.rtl {
+  text-align: right;
+}
+
+/* ────────────────────────────────
+   Typography Helpers
+   ──────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-secondary);
+  margin: 0 0 .5em;
+  /* FIX: bright terracotta on --color-light was ≈2.7:1 (fails WCAG) */
+  color: var(--color-terracotta-dark);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+/* ────────────────────────────────
+   Banner / Hero Section
+   ──────────────────────────────── */
+.banner {
+  display: flex;
+  align-items: center;
+  /* FIX: in RTL, flex-start = the right edge (reading start) */
+  justify-content: flex-start;
+  padding: 2rem 1.5rem;
+  /* FIX: "to left" mirrors the gradient for RTL (90deg follows LTR flow) */
+  background: linear-gradient(to left,
+              var(--color-terracotta) 0%,
+              var(--color-beige) 100%);
+  /* FIX: white text over the beige end was ≈1.4:1 (unreadable) */
+  color: var(--color-dark);
+  box-shadow: var(--shadow-md);
+}
+
+/* FIX: the ::after scrim was removed — it was position:absolute with no
+   positioned ancestor (escaped to the whole viewport), intercepted
+   pointer events over the banner, and lowered text contrast.
+   The accessible dark text color above replaces it. */
+
+/* Banner title */
+.banner__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  /* FIX: overrides the terracotta heading color — invisible on the
+     terracotta side of the gradient */
+  color: inherit;
+}
+
+/* ────────────────────────────────
+   Button Styles
+   ──────────────────────────────── */
+.btn {
+  display: inline-block;
+  font-family: var(--font-primary);
+  font-size: 1rem;   /* FIX: <button> does not inherit font-size */
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  border-radius: .4rem;
+  padding: .75rem 1.5rem;
+  transition: all .3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Primary button – terracotta gradient, AA-safe with white text */
+.btn--primary {
+  /* FIX: white on --color-terracotta was ≈2.9:1 (fails WCAG AA)
+     → rebuilt on the two darker terracotta steps (≥ 4.6:1) */
+  background: linear-gradient(to left,
+              var(--color-terracotta-dark) 0%,
+              var(--color-terracotta-deep) 100%);
+  color: #fff;
+}
+
+/* Hover/Focus state */
+.btn--primary:hover,
+.btn--primary:focus {
+  background: var(--color-terracotta-deep);
+}
+
+/* Secondary button – beige gradient */
+.btn--secondary {
+  background: linear-gradient(to left,
+              var(--color-beige) 0%,
+              var(--color-beige-dark) 100%);
+  color: var(--color-dark);
+}
+
+/* Hover/Focus state */
+.btn--secondary:hover,
+.btn--secondary:focus {
+  background: var(--color-beige-dark);
+}
+
+/* FIX: replaces the removed `outline: none` so keyboard focus
+   remains clearly visible */
+.btn:focus-visible {
+  outline: 3px solid var(--color-terracotta-dark);
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ────────────────────────────────
+   Form Elements – RTL Friendly
+   ──────────────────────────────── */
+input,
+textarea,
+select {
+  font-family: var(--font-primary);
+  direction: rtl;
+  padding: .5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: .3rem;
+  background-color: #fff;
+  color: var(--color-dark);
+}
+
+/* FIX: LTR-only content (email / URL / phone) keeps its natural
+   direction while hugging the right edge like the rest of the form */
+input[type="email"],
+input[type="url"],
+input[type="tel"] {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Focus style */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  /* FIX: terracotta-dark keeps ≥3:1 non-text contrast */
+  border-color: var(--color-terracotta-dark);
+  box-shadow: 0 0 0 3px rgba(181, 90, 68, .25);
+}
+
+/* ────────────────────────────────
+   Utility Classes
+   ──────────────────────────────── */
+/* NOTE: .text-primary / .text-beige are decorative — use them on dark
+   backgrounds only (they fail contrast on --color-light) */
+.text-primary { color: var(--color-terracotta); }
+.text-beige   { color: var(--color-beige); }
+.bg-primary   { background-color: var(--color-terracotta); }
+.bg-beige     { background-color: var(--color-beige); }
+.rounded      { border-radius: .5rem; }
+.shadow-sm    { box-shadow: var(--shadow-sm); }
+.shadow-md    { box-shadow: var(--shadow-md); }
+
+/* ────────────────────────────────
+   Responsive Adjustments
+   ──────────────────────────────── */
+@media (max-width: 768px) {
+  .banner {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .banner__title {
+    font-size: 2rem;
+  }
+}
