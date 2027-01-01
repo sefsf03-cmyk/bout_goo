@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار النسيج | أقمشة فاخرة وخياطة راقية</title>
+<meta name="description" content="دار النسيج – بيت الأقمشة والأزياء الراقية. أقمشة فاخرة، خياطة وتفصيل، تطريز يدوي، مفروشات وستائر، وتصميم أزياء بلمسة تراثية أصيلة.">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ المتغيرات ============ */
+:root{
+  --wine:#7a1f2b;
+  --wine-dark:#571119;
+  --wine-soft:#a5343f;
+  --gold:#c9a227;
+  --gold-light:#e3c766;
+  --cream:#faf6ee;
+  --sand:#efe6d5;
+  --ink:#1e1613;
+  --muted:#7b6b5c;
+  --white:#ffffff;
+  --radius:20px;
+  --radius-sm:14px;
+  --shadow-sm:0 8px 24px rgba(30,22,19,.07);
+  --shadow-md:0 16px 40px rgba(30,22,19,.12);
+  --shadow-lg:0 30px 70px rgba(30,22,19,.20);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+/* ============ إعادة الضبط ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.85;
+  font-size:16.5px;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+::selection{background:var(--gold);color:#2a1f08}
+
+/* ============ أدوات عامة ============ */
+.container{width:min(100% - 40px,1180px);margin-inline:auto}
+.section{padding:100px 0;position:relative}
+.section-head{max-width:720px;margin:0 auto 56px;text-align:center}
+.eyebrow{
+  display:inline-block;
+  font-size:.82rem;font-weight:700;letter-spacing:.16em;
+  color:var(--wine);
+  background:rgba(122,31,43,.08);
+  border:1px solid rgba(122,31,43,.16);
+  padding:.42rem 1.15rem;border-radius:999px;
+  margin-bottom:1.1rem;
+}
+h1,h2,h3{font-family:'Amiri',serif;line-height:1.35;font-weight:700}
+.section-head h2{font-size:clamp(1.9rem,4vw,2.85rem);color:var(--ink);margin-bottom:1rem}
+.section-head p{color:var(--muted);font-size:1.03rem}
+.gold-text{
+  background:linear-gradient(120deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ============ الأزرار ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.9rem 1.9rem;border-radius:999px;border:1.5px solid transparent;
+  font-weight:700;font-size:.96rem;cursor:pointer;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s;
+  white-space:nowrap;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#2a1f08;box-shadow:0 12px 28px rgba(201,162,39,.34)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(201,162,39,.46)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.btn-wine{background:var(--wine);color:#fff;box-shadow:0 12px 28px rgba(122,31,43,.28)}
+.btn-wine:hover{background:var(--wine-dark);transform:translateY(-3px);box-shadow:0 18px 38px rgba(122,31,43,.36)}
+
+/* ============ الهيدر ============ */
+.site-header{
+  position:fixed;inset-inline:0;top:0;z-index:100;
+  transition:background .35s,box-shadow .35s,padding .35s;
+  padding:14px 0;
+}
+.site-header.scrolled{
+  background:rgba(250,246,238,.92);
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(30,22,19,.09);
+  padding:8px 0;
+}
+.header-inner{display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-mark{width:44px;height:44px;flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-family:'Reem Kufi',sans-serif;font-size:1.22rem;color:#fff;font-weight:600;transition:color .35s}
+.brand-text em{font-style:normal;font-size:.68rem;letter-spacing:.06em;color:rgba(255,255,255,.7);transition:color .35s}
+.site-header.scrolled .brand-text strong{color:var(--wine)}
+.site-header.scrolled .brand-text em{color:var(--muted)}
+.site-header.scrolled .logo-mark path[stroke]{stroke:var(--wine)}
+
+.nav{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.nav-link{
+  position:relative;padding:.5rem .95rem;border-radius:999px;
+  font-size:.93rem;font-weight:500;color:rgba(255,255,255,.86);
+  transition:color .3s,background .3s;
+}
+.nav-link::after{
+  content:"";position:absolute;bottom:2px;inset-inline:50%;height:2px;width:0;
+  background:var(--gold);border-radius:2px;transition:width .3s var(--ease),inset-inline-start .3s var(--ease);
+}
+.nav-link:hover{color:#fff}
+.nav-link:hover::after,.nav-link.active::after{width:22px;inset-inline-start:calc(50% - 11px)}
+.nav-link.active{color:#fff}
+.site-header.scrolled .nav-link{color:var(--ink)}
+.site-header.scrolled .nav-link:hover,.site-header.scrolled .nav-link.active{color:var(--wine)}
+
+.header-cta{padding:.72rem 1.5rem;font-size:.9rem}
+.burger{
+  display:none;width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);cursor:pointer;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;margin-inline-start:auto;
+  transition:background .3s,border-color .3s;
+}
+.burger span{width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s var(--ease)}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.site-header.scrolled .burger{border-color:rgba(30,22,19,.2);background:rgba(30,22,19,.05)}
+.site-header.scrolled .burger span{background:var(--ink)}
+
+/* ============ الهيرو ============ */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:150px 0 90px;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(1100px 620px at 88% 8%,rgba(165,52,63,.85) 0%,transparent 58%),
+    radial-gradient(900px 520px at 6% 92%,rgba(201,162,39,.28) 0%,transparent 55%),
+    linear-gradient(140deg,#241009 0%,#571119 48%,#7a1f2b 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,transparent 2px 9px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 2px,transparent 2px 9px);
+  mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 85%);
+}
+.hero::after{
+  content:"";position:absolute;inset-inline-end:-140px;bottom:-160px;
+  width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,39,.26),transparent 68%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:2;width:min(100% - 40px,1180px);margin-inline:auto;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  padding:.5rem 1.15rem;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  color:#fff;margin-bottom:1.6rem;backdrop-filter:blur(6px);
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 0 4px rgba(227,199,102,.22)}
+.hero h1{
+  font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.22;margin-bottom:1.3rem;
+  text-shadow:0 6px 30px rgba(0,0,0,.28);
+}
+.hero h1 .line{display:block}
+.hero p.lead{
+  font-size:clamp(1rem,1.5vw,1.13rem);color:rgba(255,255,255,.82);
+  max-width:520px;margin-bottom:2.2rem;font-weight:300;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:2.6rem}
+.hero-trust{display:flex;flex-wrap:wrap;gap:28px;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.14)}
+.hero-trust div span{display:block;font-family:'Amiri',serif;font-size:1.55rem;color:var(--gold-light);font-weight:700;line-height:1.2}
+.hero-trust div small{font-size:.82rem;color:rgba(255,255,255,.65)}
+
+/* رصّة الأقمشة */
+.hero-visual{position:relative;height:430px;display:flex;align-items:center;justify-content:center}
+.fabric-stack{position:relative;width:100%;max-width:400px;height:100%}
+.fabric{
+  position:absolute;inset:0;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.4);
+  border:1px solid rgba(255,255,255,.14);
+}
+.fabric::after{
+  content:"";position:absolute;inset:0;border-radius:22px;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 8px);
+  opacity:.85;
+}
+.f1{background:linear-gradient(140deg,#e3c766,#c9a227);transform:rotate(-7deg) translateY(-16px) scale(.9);opacity:.9}
+.f2{background:linear-gradient(140deg,#8f2b38,#3d1118);transform:rotate(6deg) translate(18px,22px) scale(.94);opacity:.95}
+.f3{background:linear-gradient(140deg,#2b1a12,#6d4a35);transform:rotate(-1deg)}
+.f3::before{
+  content:"";position:absolute;inset:0;border-radius:22px;
+  background:radial-gradient(circle at 30% 25%,rgba(201,162,39,.42),transparent 60%);
+}
+
+/* ============ الإحصائيات ============ */
+.stats{
+  margin-top:-64px;position:relative;z-index:5;padding-bottom:10px;
+}
+.stats-grid{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:38px 20px;border:1px solid rgba(122,31,43,.07);
+}
+.stat{text-align:center;padding:8px 12px;position:relative}
+.stat+.stat::before{
+  content:"";position:absolute;inset-inline-start:0;top:16%;height:68%;
+  width:1px;background:linear-gradient(180deg,transparent,rgba(122,31,43,.16),transparent);
+}
+.stat-num{font-family:'Amiri',serif;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;color:var(--wine);display:inline-flex;align-items:baseline}
+.stat-num .plus{color:var(--gold);margin-inline-start:2px;font-size:.8em}
+.stat p{font-size:.88rem;color:var(--muted);margin-top:.25rem}
+
+/* ============ بطاقات المنتجات ============ */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:44px}
+.filter-btn{
+  padding:.58rem 1.4rem;border-radius:999px;border:1.5px solid rgba(122,31,43,.16);
+  background:#fff;color:var(--muted);font-weight:600;font-size:.9rem;cursor:pointer;
+  transition:.28s var(--ease);
+}
+.filter-btn:hover{border-color:var(--wine);color:var(--wine);transform:translateY(-2px)}
+.filter-btn.active{
+  background:linear-gradient(135deg,var(--wine-soft),var(--wine));
+  border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(122,31,43,.28);
+}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.product{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);border:1px solid rgba(122,31,43,.07);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+  display:flex;flex-direction:column;
+}
+.product:hover{transform:translateY(-10px);box-shadow:var(--shadow-md)}
+.product.hide{display:none}
+.swatch{height:180px;position:relative;overflow:hidden}
+.swatch::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 8px);
+  transition:transform .8s var(--ease);
+}
+.product:hover .swatch::after{transform:scale(1.12)}
+.sw-1{background:linear-gradient(135deg,#8f2b38,#c9a227)}
+.sw-2{background:linear-gradient(135deg,#22140e,#5c4234)}
+.sw-3{background:linear-gradient(135deg,#c9a227,#8d6f14)}
+.sw-4{background:linear-gradient(135deg,#2f4f4f,#5b8f80)}
+.sw-5{background:linear-gradient(135deg,#5a3a5e,#a06ba3)}
+.sw-6{background:linear-gradient(135deg,#343266,#6f6ab5)}
+.badge{
+  position:absolute;top:14px;inset-inline-start:14px;z-index:2;
+  background:rgba(255,255,255,.94);color:var(--wine);
+  font-size:.74rem;font-weight:700;padding:.32rem .85rem;border-radius:999px;
+  box-shadow:0 6px 16px rgba(0,0,0,.14);
+}
+.product-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.product-body h3{font-size:1.35rem;margin-bottom:.6rem;color:var(--ink)}
+.product-body p{font-size:.94rem;color:var(--muted);flex:1;margin-bottom:1.1rem}
+.link-more{
+  display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.9rem;
+  color:var(--wine);transition:gap .3s var(--ease),color .3s;
+}
+.link-more:hover{gap:.85rem;color:var(--gold)}
+
+/* ============ المعرض ============ */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{
+  position:relative;border-radius:var(--radius);overflow:hidden;min-height:250px;
+  display:flex;align-items:flex-end;cursor:pointer;
+  box-shadow:var(--shadow-sm);transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.tile::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 9px);
+  transition:transform .9s var(--ease);
+}
+.tile::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,12,9,.86) 0%,rgba(20,12,9,.15) 55%,transparent 100%);
+}
+.tile:hover{transform:translateY(-8px);box-shadow:var(--shadow-md)}
+.tile:hover::before{transform:scale(1.14)}
+.tile figcaption{position:relative;z-index:2;padding:24px}
+.tile figcaption span{display:block;font-family:'Amiri',serif;font-size:1.28rem;color:#fff;font-weight:700}
+.tile figcaption small{font-size:.82rem;color:var(--gold-light);letter-spacing:.05em}
+.t1{background:linear-gradient(135deg,#7a1f2b,#3a0f14)}
+.t2{background:linear-gradient(135deg,#c9a227,#7a5c10)}
+.t3{background:linear-gradient(135deg,#1f3b3a,#0d1f1e)}
+.t4{background:linear-gradient(135deg,#4b2c4f,#231227)}
+.t5{background:linear-gradient(135deg,#4a3524,#1d1409)}
+.t6{background:linear-gradient(135deg,#2b3560,#131a33)}
+.tile.tall{grid-row:span 2;min-height:100%}
+
+/* ============ من نحن ============ */
+.about{background:linear-gradient(180deg,var(--cream) 0%,var(--sand) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.about-visual{position:relative;height:440px}
+.loom{
+  position:absolute;inset:0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);
+  background:
+    radial-gradient(circle at 75% 20%,rgba(201,162,39,.45),transparent 58%),
+    linear-gradient(140deg,#571119,#8f2b38 55%,#2b1a12);
+}
+.loom::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 2px,transparent 2px 10px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 10px);
+}
+.about-card{
+  position:absolute;bottom:-26px;inset-inline-start:-22px;z-index:3;
+  background:#fff;border-radius:18px;padding:20px 26px;box-shadow:var(--shadow-md);
+  display:flex;flex-direction:column;border:1px solid rgba(201,162,39,.28);
+}
+.about-card strong{font-family:'Amiri',serif;font-size:2rem;color:var(--wine);line-height:1}
+.about-card span{font-size:.84rem;color:var(--muted)}
+.about-text h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:1.2rem}
+.about-text p{color:var(--muted);margin-bottom:1.1rem}
+.ticks{list-style:none;margin:1.7rem 0 2rem;display:grid;gap:.85rem}
+.ticks li{display:flex;align-items:flex-start;gap:.7rem;font-size:.97rem}
+.ticks li::before{
+  content:"";flex-shrink:0;width:20px;height:20px;margin-top:5px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  box-shadow:0 4px 12px rgba(201,162,39,.4);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1f08' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size:12px;background-repeat:no-repeat;background-position:center;
+}
+
+/* ============ آلية العمل ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{
+  background:#fff;border-radius:var(--radius);padding:34px 26px;position:relative;
+  border:1px solid rgba(122,31,43,.08);box-shadow:var(--shadow-sm);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+  overflow:hidden;
+}
+.step::before{
+  content:"";position:absolute;top:0;inset-inline:0;height:4px;
+  background:linear-gradient(90deg,var(--gold-light),var(--gold));
+  transform:scaleX(0);transform-origin:inline-start;transition:transform .5s var(--ease);
+}
+.step:hover{transform:translateY(-8px);box-shadow:var(--shadow-md)}
+.step:hover::before{transform:scaleX(1)}
+.step-num{
+  font-family:'Amiri',serif;font-size:2.6rem;font-weight:700;line-height:1;
+  color:rgba(122,31,43,.13);margin-bottom:.6rem;
+}
+.step h3{font-size:1.22rem;margin-bottom:.55rem}
+.step p{font-size:.92rem;color:var(--muted)}
+
+/* ============ آراء العملاء ============ */
+.testimonials{background:linear-gradient(140deg,#241009,#571119 55%,#7a1f2b);color:#fff;position:relative;overflow:hidden}
+.testimonials::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 10px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 2px,transparent 2px 10px);
+}
+.testimonials .container{position:relative;z-index:2}
+.testimonials .section-head h2{color:#fff}
+.testimonials .section-head p{color:rgba(255,255,255,.68)}
+.testimonials .eyebrow{color:var(--gold-light);background:rgba(201,162,39,.14);border-color:rgba(201,162,39,.3)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:var(--radius);padding:30px 28px;backdrop-filter:blur(8px);
+  transition:transform .45s var(--ease),background .45s;
+}
+.testi:hover{transform:translateY(-8px);background:rgba(255,255,255,.12)}
+.quote-mark{font-family:'Amiri',serif;font-size:3rem;line-height:.6;color:var(--gold-light);opacity:.75}
+.testi p{font-size:.96rem;color:rgba(255,255,255,.86);margin:1rem 0 1.5rem;font-weight:300}
+.testi-author{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#2a1f08;
+  font-weight:800;font-size:1rem;
+}
+.testi-author strong{display:block;font-size:.95rem;font-weight:700}
+.testi-author small{font-size:.8rem;color:rgba(255,255,255,.6)}
+
+/* ============ اتصل بنا ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.contact-info h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:1rem}
+.contact-info>p{color:var(--muted);margin-bottom:2rem}
+.info-list{display:grid;gap:18px}
+.info-item{display:flex;gap:16px;align-items:flex-start}
+.info-icon{
+  width:48px;height:48px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;
+  background:rgba(122,31,43,.08);border:1px solid rgba(122,31,43,.14);
+}
+.info-icon svg{width:22px;height:22px;stroke:var(--wine)}
+.info-item strong{display:block;font-size:.95rem;margin-bottom:2px}
+.info-item span{font-size:.92rem;color:var(--muted)}
+
+.form-card{
+  background:#fff;border-radius:var(--radius);padding:38px;box-shadow:var(--shadow-md);
+  border:1px solid rgba(122,31,43,.08);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.42rem}
+.field input,.field textarea,.field select{
+  width:100%;padding:.82rem 1.05rem;border-radius:12px;
+  border:1.5px solid rgba(122,31,43,.15);background:var(--cream);
+  color:var(--ink);transition:border-color .3s,box-shadow .3s,background .3s;
+}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none;border-color:var(--wine);background:#fff;
+  box-shadow:0 0 0 4px rgba(122,31,43,.09);
+}
+.form-card .btn{width:100%;margin-top:8px}
+.form-msg{
+  display:none;margin-top:16px;padding:.85rem 1.1rem;border-radius:12px;
+  background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.4);
+  color:#7a5c10;font-size:.9rem;font-weight:600;text-align:center;
+}
+.form-msg.show{display:block;animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ============ الفوتر ============ */
+.site-footer{background:#170f0c;color:rgba(255,255,255,.72);padding:72px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px;padding-bottom:48px}
+.footer-brand .brand-text strong{color:#fff}
+.footer-brand .brand-text em{color:rgba(255,255,255,.5)}
+.footer-brand p{font-size:.9rem;color:rgba(255,255,255,.55);margin-top:1.1rem;max-width:290px}
+.footer-col h4{
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;color:#fff;
+  margin-bottom:1.2rem;position:relative;padding-bottom:.6rem;
+}
+.footer-col h4::after{
+  content:"";position:absolute;bottom:0;inset-inline-start:0;width:32px;height:2px;
+  background:linear-gradient(90deg,var(--gold-light),var(--gold));border-radius:2px;
+}
+.footer-col ul{list-style:none;display:grid;gap:.7rem}
+.footer-col a{font-size:.9rem;color:rgba(255,255,255,.6);transition:color .3s,padding-inline-start .3s}
+.footer-col a:hover{color:var(--gold-light);padding-inline-start:6px}
+.newsletter{display:flex;gap:8px;margin-top:1rem}
+.newsletter input{
+  flex:1;padding:.78rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.07);color:#fff;font-size:.88rem;
+}
+.newsletter input::placeholder{color:rgba(255,255,255,.4)}
+.newsletter input:focus{outline:none;border-color:var(--gold)}
+.newsletter button{
+  padding:.78rem 1.3rem;border-radius:12px;border:none;cursor:pointer;font-weight:700;font-size:.88rem;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#2a1f08;
+  transition:transform .3s var(--ease);
+}
+.newsletter button:hover{transform:translateY(-2px)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.09);padding:22px 0;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+  font-size:.85rem;color:rgba(255,255,255,.45);
+}
+.socials{display:flex;gap:10px}
+.socials a{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  transition:background .3s,transform .3s var(--ease),border-color .3s;
+}
+.socials a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px)}
+.socials svg{width:18px;height:18px;fill:rgba(255,255,255,.75)}
+.socials a:hover svg{fill:#2a1f08}
+
+/* ============ زر الصعود ============ */
+.to-top{
+  position:fixed;bottom:28px;inset-inline-start:28px;width:50px;height:50px;border-radius:50%;
+  border:none;cursor:pointer;display:grid;place-items:center;z-index:90;
+  background:linear-gradient(135deg,var(--wine-soft),var(--wine));color:#fff;
+  box-shadow:0 12px 30px rgba(122,31,43,.4);
+  opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:.4s var(--ease);
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{transform:translateY(-4px)}
+.to-top svg{width:20px;height:20px;stroke:#fff;stroke-width:2.4;fill:none}
+
+/* ============ حركة الظهور ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ الاستجابة ============ */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero-actions,.hero-trust{justify-content:center}
+  .hero-visual{height:300px;order:-1}
+  .fabric-stack{max-width:280px}
+  .about-grid{grid-template-columns:1fr;gap:64px}
+  .about-visual{height:340px}
+  .contact-grid{grid-template-columns:1fr;gap:44px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .tile.tall{grid-row:span 1}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:34px}
+}
+@media (max-width:900px){
+  .nav{
+    position:fixed;top:78px;inset-inline:20px;
+    flex-direction:column;align-items:stretch;gap:4px;
+    background:#fff;border-radius:18px;padding:14px;
+    box-shadow:var(--shadow-lg);border:1px solid rgba(122,31,43,.08);
+    opacity:0;visibility:hidden;transform:translateY(-14px);
+    transition:.35s var(--ease);max-height:calc(100vh - 110px);overflow-y:auto;
+  }
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav-link{color:var(--ink);padding:.8rem 1rem;border-radius:12px;font-size:.96rem}
+  .nav-link::after{display:none}
+  .nav-link:hover,.nav-link.active{background:rgba(122,31,43,.08);color:var(--wine)}
+  .burger{display:flex}
+  .header-cta{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:26px 14px}
+  .stat:nth-child(3)::before,.stat:nth-child(2)::before{display:none}
+  .stat:nth-child(n+3){padding-top:18px;border-top:1px solid rgba(122,31,43,.1);margin-top:6px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .section{padding:70px 0}
+  .hero{padding:120px 0 70px;min-height:auto}
+  .hero-trust{gap:18px}
+  .hero-trust div span{font-size:1.25rem}
+  .stats{margin-top:-40px}
+  .form-card{padding:24px}
+  .form-row{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .about-card{inset-inline-start:0;bottom:-18px;padding:16px 20px}
+  .brand-text em{display:none}
+  .to-top{width:44px;height:44px;inset-inline-start:16px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ الهيدر ============ -->
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="#hero" class="brand" aria-label="دار النسيج - الصفحة الرئيسية">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e3c766"/>
+            <stop offset="1" stop-color="#c9a227"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 2 46 24 24 46 2 24Z" fill="none" stroke="url(#logoGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M24 9 39 24 24 39 9 24Z" fill="url(#logoGrad)" opacity=".18"/>
+        <path d="M14 24h20M24 14v20M17.5 17.5l13 13M30.5 17.5l-13 13" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round" opacity=".95"/>
+      </svg>
+      <span class="brand-text">
+        <strong>دار النسيج</strong>
+        <em>للأقمشة والأزياء الراقية</em>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+      <a href="#hero" class="nav-link active">الرئيسية</a>
+      <a href="#products" class="nav-link">منتجاتنا</a>
+      <a href="#collections" class="nav-link">المجموعات</a>
+      <a href="#about" class="nav-link">من نحن</a>
+      <a href="#process" class="nav-link">آلية العمل</a>
+      <a href="#contact" class="nav-link">اتصل بنا</a>
+    </nav>
+
+    <a href="#contact" class="btn btn-gold header-cta">اطلب الآن</a>
+
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ الهيرو ============ -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="hero-badge"><i></i> منذ عام ١٩٩٨ · صناعة يدوية أصيلة</span>
+      <h1>
+        <span class="line">نَنسِج الفخامة</span>
+        <span class="line gold-text">خيطاً بخيط</span>
+      </h1>
+      <p class="lead">
+        في دار النسيج نُحوّل أجود الخامات العالمية إلى قطعٍ تحمل روح التراث
+        ولمسة العصر، من الأقمشة الفاخرة إلى الخياطة والتطريز اليدوي الذي يُروى به التاريخ.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-gold">استكشف منتجاتنا</a>
+        <a href="#contact" class="btn btn-ghost">احجز استشارة مجانية</a>
+      </div>
+      <div class="hero-trust">
+        <div><span>٢٥+</span><small>سنة خبرة</small></div>
+        <div><span>١٢٠+</span><small>نوع قماش</small></div>
+        <div><span>٤٨٠٠+</span><small>عميل سعيد</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="fabric-stack" aria-hidden="true">
+        <div class="fabric f1"></div>
+        <div class="fabric f2"></div>
+        <div class="fabric f3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الإحصائيات ============ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="25">٠</span><span class="plus">+</span></div>
+        <p>عاماً من الإتقان</p>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="4800">٠</span><span class="plus">+</span></div>
+        <p>عميل يثق بنا</p>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="120">٠</span><span class="plus">+</span></div>
+        <p>نوع قماش منتقى</p>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="98">٠</span><span class="plus">%</span></div>
+        <p>نسبة رضا العملاء</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ المنتجات ============ -->
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">منتجاتنا وخدماتنا</span>
+      <h2>أقمشة وخدمات <span class="gold-text">تُحاك بعناية</span></h2>
+      <p>من الخيط الأول حتى اللمسة الأخيرة، نقدّم لك تجربة متكاملة تجمع بين جودة الخامة ودقّة الصنعة.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="fabrics">الأقمشة</button>
+      <button class="filter-btn" data-filter="tailor">الخياطة</button>
+      <button class="filter-btn" data-filter="embroidery">التطريز</button>
+      <button class="filter-btn" data-filter="home">المفروشات</button>
+      <button class="filter-btn" data-filter="design">التصميم</button>
+    </div>
+
+    <div class="products-grid">
+      <article class="product reveal" data-cat="fabrics">
+        <div class="swatch sw-1"><span class="badge">الأكثر طلباً</span></div>
+        <div class="product-body">
+          <h3>أقمشة فاخرة</h3>
+          <p>كتان طبيعي، حرير خالص، وصوف إيطالي منتقاة بدقة من أفضل دور النسيج العالمية.</p>
+          <a href="#contact" class="link-more">اعرف المزيد ←</a>
+        </div>
+      </article>
+
+      <article class="product reveal" data-cat="tailor">
+        <div class="swatch sw-2"></div>
+        <div class="product-body">
+          <h3>خياطة وتفصيل</h3>
+          <p>بدلات رجالية، عباءات، وفساتين مناسبات بقصّات مدروسة وقياسات مضبوطة بدقة.</p>
+          <a href="#contact" class="link-more">اعرف المزيد ←</a>
+        </div>
+      </article>
+
+      <article class="product reveal" data-cat="embroidery">
+        <div class="swatch sw-3"><span class="badge">حرفة يدوية</span></div>
+        <div class="product-body">
+          <h3>تطريز يدوي</h3>
+          <p>زخارف تراثية بخيوط ذهبية وفضية تُضيف على القطعة قيمة فنية لا تُقدّر بثمن.</p>
+          <a href="#contact" class="link-more">اعرف المزيد ←</a>
+        </div>
+      </article>
+
+      <article class="product reveal" data-cat="home">
+        <div class="swatch sw-4"></div>
+        <div class="product-body">
+          <h3>مفروشات وستائر</h3>
+          <p>أقمشة منزلية مقاومة للبهتان مع حلول تفصيل مخصصة لكل مساحة في منزلك.</p>
+          <a href="#contact" class="link-more">اعرف المزيد ←</a>
+        </div>
+      </article>
+
+      <article class="product reveal" data-cat="design">
+        <div class="swatch sw-5"></div>
+        <div class="product-body">
+          <h3>تصميم أزياء خاص</h3>
+          <p>تصاميم حصرية تُصنع خصيصاً لك، من رسم الفكرة حتى تجربة القطعة النهائية.</p>
+          <a href="#contact" class="link-more">اعرف المزيد ←</a>
+        </div>
+      </article>
+
+      <article class="product reveal" data-cat="fabrics">
+        <div class="swatch sw-6"></div>
+        <div class="product-body">
+          <h3>توريد بالجملة</h3>
+          <p>حلول توريد موثوقة للمصانع ودور الأزياء بكميات مرنة وأسعار تنافسية.</p>
+          <a href="#contact" class="link-more">اعرف المزيد ←</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ المعرض ============ -->
+<section class="section" id="collections" style="background:linear-gradient(180deg,var(--sand) 0%,var(--cream) 100%)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">مجموعاتنا</span>
+      <h2>لوحات من <span class="gold-text">نسيج وضوء</span></h2>
+      <p>مختارات من أعمالنا التي تجمع بين أصالة التراث وحداثة التصميم.</p>
+    </div>
+
+    <div class="gallery">
+      <figure class="tile t1 tall reveal">
+        <figcaption><span>مجموعة الأصالة</span><small>أقمشة تراثية بخيوط ذهبية</small></figcaption>
+      </figure>
+      <figure class="tile t2 reveal">
+        <figcaption><span>حرير الصحراء</span><small>مجموعة صيفية خفيفة</small></figcaption>
+      </figure>
+      <figure class="tile t3 reveal">
+        <figcaption><span>زمرّد</span><small>أقمشة مخملية فاخرة</small></figcaption>
+      </figure>
+      <figure class="tile t4 reveal">
+        <figcaption><span>بنفسج الليل</span><small>تشكيلة سهرة راقية</small></figcaption>
+      </figure>
+      <figure class="tile t5 reveal">
+        <figcaption><span>صندل وذهب</span><small>مفروشات منزلية</small></figcaption>
+      </figure>
+      <figure class="tile t6 reveal">
+        <figcaption><span>نيلي</span><small>كتان طبيعي معالج</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ من نحن ============ -->
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="loom"></div>
+      <div class="about-card">
+        <strong>+٢٥</strong>
+        <span>عاماً من الإتقان</span>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <span class="eyebrow">من نحن</span>
+      <h2>حكاية نسيجٍ <span class="gold-text">بدأت من خيط</span></h2>
+      <p>
+        بدأت دار النسيج عام ١٩٩٨ من ورشة صغيرة في قلب المدينة القديمة، يحكمها شغفٌ واحد:
+        أن يبقى القماش الجيد جزءاً من حكاية كل بيت. اليوم، أصبحنا بيتاً متكاملاً للأقمشة
+        والأزياء الراقية، نجمع بين خبرة الصنّاع القدامى وعين المصمم المعاصر.
+      </p>
+      <p>
+        نختار كل خامة بأنفسنا من أفضل المصادر، ونُجري عليها اختبارات جودة صارمة قبل أن
+        تصل إلى يديك، لأننا نؤمن أن التفاصيل الصغيرة هي ما يصنع الفرق الكبير.
+      </p>
+
+      <ul class="ticks">
+        <li>خامات طبيعية منتقاة من أفضل دور النسيج العالمية.</li>
+        <li>صنّاع مهرة بخبرة تتجاوز خمسة عشر عاماً في الحياكة والتطريز.</li>
+        <li>قياسات دقيقة وضمان تعديل مجاني خلال ٣٠ يوماً.</li>
+        <li>خدمة استشارية مجانية لاختيار القماش والتصميم المناسبين.</li>
+      </ul>
+
+      <a href="#contact" class="btn btn-wine">تحدّث مع مستشارنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ آلية العمل ============ -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">آلية العمل</span>
+      <h2>من الفكرة إلى <span class="gold-text">القطعة النهائية</span></h2>
+      <p>أربع خطوات واضحة تضمن لك تجربة مريحة ونتيجة تُرضي ذوقك.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">٠١</div>
+        <h3>الاستشارة والاختيار</h3>
+        <p>نستمع لفكرتك ونرشّح لك الخامات والألوان الأنسب لاستخدامك وميزانيتك.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">٠٢</div>
+        <h3>القياس والتصميم</h3>
+        <p>نأخذ القياسات بدقة ونرسم التصميم النهائي لتعتمده قبل بدء التنفيذ.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">٠٣</div>
+        <h3>الحياكة والتطريز</h3>
+        <p>ينفّذ الصنّاع المهرة القطعة بأيديهم مع مراجعة جودة في كل مرحلة.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">٠٤</div>
+        <h3>التسليم والضمان</h3>
+        <p>نُسلّم قطعتك مغلّفة بعناية مع ضمان تعديل مجاني لمدة ثلاثين يوماً.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ آراء العملاء ============ -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">آراء عملائنا</span>
+      <h2>ثقتهم <span class="gold-text">وسامنا</span></h2>
+      <p>كلمات نعتز بها من عملاء عاشوا تجربة دار النسيج.</p>
+    </div>
+
+    <div class="testi-grid">
+      <article class="testi reveal">
+        <div class="quote-mark">”</div>
+        <p>تفصيل مذهل ودقة في القياسات لم أجدها في مكان آخر. العباءة أصبحت قطعتي المفضلة، والتطريز اليدوي تحفة فنية حقيقية.</p>
+        <div class="testi-author">
+          <div class="avatar">ن</div>
+          <div><strong>نورة الحربي</strong><small>عميلة – الرياض</small></div>
+        </div>
+      </article>
+
+      <article class="testi reveal">
+        <div class="quote-mark">”</div>
+        <p>تعاملت معهم في توريد أقمشة لمصنعي، الجودة ثابتة والالتزام بالمواعيد ممتاز. شراكة نفتخر بها منذ أكثر من خمس سنوات.</p>
+        <div class="testi-author">
+          <div class="avatar">خ</div>
+          <div><strong>خالد المنصور</strong><small>صاحب مصنع أزياء</small></div>
+        </div>
+      </article>
+
+      <article class="testi reveal">
+        <div class="quote-mark">”</div>
+        <p>استشارة اختيار القماش وفّرت عليّ الكثير. النتيجة كانت أجمل مما تخيّلت، والخدمة راقية من أول اتصال حتى التسليم.</p>
+        <div class="testi-author">
+          <div class="avatar">س</div>
+          <div><strong>سارة العتيبي</strong><small>مصممة أزياء</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ اتصل بنا ============ -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">تواصل معنا</span>
+      <h2>لنبدأ حكاية <span class="gold-text">قطعتك القادمة</span></h2>
+      <p>فريقنا جاهز للإجابة على استفساراتك ومساعدتك في اختيار الأفضل. راسلنا أو زر معرضنا في أي وقت.</p>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <strong>العنوان</strong>
+            <span>شارع الصناعات التقليدية، حي المدينة القديمة</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <strong>الهاتف</strong>
+            <span dir="ltr">+966 55 123 4567</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+            </svg>
+          </div>
+          <div>
+            <strong>البريد الإلكتروني</strong>
+            <span dir="ltr">hello@dar-alnassij.com</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+          </div>
+          <div>
+            <strong>ساعات العمل</strong>
+            <span>السبت – الخميس: ٩ صباحاً – ١٠ مساءً</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">الاسم الكامل</label>
+            <input type="text" id="name" name="name" placeholder="أدخل اسمك" required>
+          </div>
+          <div class="field">
+            <label for="phone">رقم الجوال</label>
+            <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com">
+          </div>
+          <div class="field">
+            <label for="service">الخدمة المطلوبة</label>
+            <select id="service" name="service">
+              <option value="fabrics">أقمشة فاخرة</option>
+              <option value="tailor">خياطة وتفصيل</option>
+              <option value="embroidery">تطريز يدوي</option>
+              <option value="home">مفروشات وستائر</option>
+              <option value="design">تصميم خاص</option>
+              <option value="wholesale">توريد بالجملة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">تفاصيل طلبك</label>
+          <textarea id="message" name="message" placeholder="أخبرنا بما تحتاجه وسنعود إليك في أقرب وقت..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-wine">إرسال الطلب</button>
+        <div class="form-msg" id="formMsg">✓ تم استلام طلبك بنجاح، سنتواصل معك خلال ٢٤ ساعة.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الفوتر ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGradF" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e3c766"/>
+                <stop offset="1" stop-color="#c9a227"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 2 46 24 24 46 2 24Z" fill="none" stroke="url(#logoGradF)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M24 9 39 24 24 39 9 24Z" fill="url(#logoGradF)" opacity=".18"/>
+            <path d="M14 24h20M24 14v20M17.5 17.5l13 13M30.5 17.5l-13 13" stroke="url(#logoGradF)" stroke-width="1.5" stroke-linecap="round" opacity=".95"/>
+          </svg>
+          <span class="brand-text">
+            <strong>دار النسيج</strong>
+            <em>للأقمشة والأزياء الراقية</em>
+          </span>
+        </div>
+        <p>ننسج الفخامة منذ ١٩٩٨، ونقدّم أقمشة وخدمات تجمع بين أصالة التراث ودقة الصنعة الحديثة.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#hero">الرئيسية</a></li>
+          <li><a href="#products">منتجاتنا</a></li>
+          <li><a href="#collections">المجموعات</a></li>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="#products">أقمشة فاخرة</a></li>
+          <li><a href="#products">خياطة وتفصيل</a></li>
+          <li><a href="#products">تطريز يدوي</a></li>
+          <li><a href="#products">مفروشات وستائر</a></li>
+          <li><a href="#products">توريد بالجملة</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>اشترك في نشرتنا</h4>
+        <p style="font-size:.88rem;color:rgba(255,255,255,.55)">كن أول من يعرف عن المجموعات الجديدة والعروض الخاصة.</p>
+        <form class="newsletter" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required>
+          <button type="submit">اشترك</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© ٢٠٢٤ دار النسيج. جميع الحقوق محفوظة.</span>
+      <div class="socials">
+        <a href="#" aria-label="إنستغرام">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.5.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .5 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.5 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.5-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.5-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.5-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.5C8.4 2.2 8.8 2.2 12 2.2Zm0 5.3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 7.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Zm5.7-7.6a1.05 1.05 0 1 1-2.1 0 1.05 1.05 0 0 1 2.1 0Z"/></svg>
+        </a>
+        <a href="#" aria-label="تويتر">
+          <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.9 22H2.7l7.5-8.6L2.3 2h6.6l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+        </a>
+        <a href="#" aria-label="فيسبوك">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
+        </a>
+        <a href="#" aria-label="واتساب">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.9 2.9 0 0 0 7 10c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ زر الصعود ============ -->
+<button class="to-top" id="toTop" aria-label="العودة إلى الأعلى">
+  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- الهيدر عند التمرير ---------- */
+  var header = document.getElementById('header');
+  var toTop = document.getElementById('toTop');
+
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    header.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- قائمة الجوال ---------- */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('open');
+      burger.classList.remove('active');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) {
+      nav.classList.remove('open');
+      burger.classList.remove('active');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- زر العودة للأعلى ---------- */
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- حركة الظهور ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- عدّاد الإحصائيات ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var duration = 1500;
+    var startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var value = Math.floor(target * eased);
+      el.textContent = value.toLocaleString('ar-EG');
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString('ar-EG');
+    }
+    requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (c) { counterObserver.observe(c); });
+  } else {
+    counters.forEach(function (c) {
+      c.textContent = parseInt(c.getAttribute('data-count'), 10).toLocaleString('ar-EG');
+    });
+  }
+
+  /* ---------- فلترة المنتجات ---------- */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var products = document.querySelectorAll('.product');
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      var filter = btn.getAttribute('data-filter');
+      products.forEach(function (product) {
+        var match = filter === 'all' || product.getAttribute('data-cat') === filter;
+        product.classList.toggle('hide', !match);
+        if (match) {
+          product.classList.remove('in');
+          void product.offsetWidth;
+          product.classList.add('in');
+        }
+      });
+    });
+  });
+
+  /* ---------- تمييز الرابط النشط ---------- */
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-link');
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(function (s) { spyObserver.observe(s); });
+  }
+
+  /* ---------- نموذج التواصل ---------- */
+  var form = document.getElementById('contactForm');
+  var formMsg = document.getElementById('formMsg');
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = form.querySelector('#name');
+      var phone = form.querySelector('#phone');
+      var message = form.querySelector('#message');
+
+      var valid = true;
+      [name, phone, message].forEach(function (field) {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#c0392b';
+          valid = false;
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+
+      if (!valid) return;
+
+      formMsg.classList.add('show');
+      form.reset();
+      setTimeout(function () { formMsg.classList.remove('show'); }, 5000);
+    });
+
+    form.querySelectorAll('input, textarea').forEach(function (field) {
+      field.addEventListener('input', function () {
+        field.style.borderColor = '';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
