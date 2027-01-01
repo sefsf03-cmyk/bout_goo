@@ -1,459 +1,306 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>متجر الجزائر – تفاصيل المنتج وإتمام الطلب</title>
-<style>
-:root{
-  --primary:#1b4f72;
-  --primary-dark:#133a55;
-  --accent:#e8a33d;
-  --accent-dark:#c98a2f;
-  --dark:#1b2a41;
-  --bg:#f7f8fa;
-  --card:#ffffff;
-  --text:#2b3445;
-  --muted:#6b7688;
-  --border:#e3e8ee;
-  --success:#2e7d32;
-  --danger:#c0392b;
-  --radius:10px;
-  --shadow:0 4px 14px rgba(27,42,65,.08);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Tajawal","Cairo","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{text-decoration:none;color:inherit}
-ul{list-style:none}
-img{display:block;max-width:100%}
-.container{width:100%;max-width:1140px;margin:0 auto;padding:0 16px}
+    <!-- ميتا بيانات أساسية -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>م atelier نساج | Atelier Al-Nasaj</title>
 
-/* ========== رأس الموقع ========== */
-.site-header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.logo{font-size:1.4rem;font-weight:800;color:var(--accent);letter-spacing:.5px}
-.logo span{color:#fff}
-.topbar nav ul{display:flex;gap:22px}
-.topbar nav ul a{font-size:.92rem;color:#e8ecf2;transition:color .2s}
-.topbar nav ul a:hover{color:var(--accent)}
+    <!-- ملف CSS خارجي مرتبة ومعتمد -->
+    <link rel="stylesheet" href="style.css">
 
-/* ========== معرض الصور ========== */
-.product-section{padding:40px 0 20px}
-.product-grid{display:grid;grid-template-columns:380px 1fr;gap:30px;align-items:start}
-.gallery{position:sticky;top:95px;align-self:start;display:flex;flex-direction:column;gap:12px}
-.gallery-main{border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
-.gallery-thumbs{display:flex;gap:10px}
-.thumb{flex:1;cursor:pointer;border-radius:8px;overflow:hidden;opacity:.75;transition:opacity .2s,border-color .2s;border:2px solid transparent}
-.thumb.active{border-color:var(--accent);opacity:1}
-.thumb:hover{opacity:1}
-
-/* حاويات الصور – aspect-ratio ثابت مع دعم المتصفحات القديمة */
-.img-wrap{position:relative;overflow:hidden;background:#eef2f6;aspect-ratio:4/3}
-.img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@supports not (aspect-ratio:4/3){
-  .img-wrap{height:0;padding-bottom:75%}
-  .img-wrap img{position:absolute;top:0;right:0;width:100%;height:100%}
-}
-.gallery-main .img-wrap{border-radius:var(--radius) var(--radius) 0 0}
-.thumb .img-wrap{border-radius:6px;aspect-ratio:1/1}
-@supports not (aspect-ratio:1/1){.thumb .img-wrap{padding-bottom:100%;height:0}}
-
-/* ========== تفاصيل المنتج ========== */
-.product-details{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
-.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}
-.breadcrumb a{color:var(--primary)}
-.product-title{font-size:1.7rem;font-weight:800;color:var(--dark);margin-bottom:10px}
-.rating-row{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);margin-bottom:12px}
-.stars{color:var(--accent);letter-spacing:1px}
-.price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
-.price{font-size:1.9rem;font-weight:800;color:var(--primary)}
-.old-price{font-size:1rem;color:var(--muted);text-decoration:line-through}
-.discount{background:var(--accent);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:20px;font-weight:700}
-.short-desc{color:var(--muted);font-size:.95rem;margin-bottom:18px;border-right:3px solid var(--accent);padding-right:12px}
-
-/* معلومات المنتج – خلفية واضحة + z-index لمنع التداخل مع الصورة */
-.product-info{position:relative;z-index:5;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:22px;box-shadow:0 2px 8px rgba(27,42,65,.06)}
-.product-info::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius);background:var(--card)}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.info-item{font-size:.88rem;color:var(--text)}
-.info-item strong{display:block;color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
-.stock{color:var(--success);font-weight:700}
-.qty-row{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-.qty-row label{font-weight:700;color:var(--dark)}
-.qty-input{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.qty-input button{background:#f1f4f8;border:none;padding:8px 14px;cursor:pointer;font-size:1rem;color:var(--dark)}
-.qty-input input{width:50px;text-align:center;border:none;border-right:1px solid var(--border);border-left:1px solid var(--border);font-size:1rem;padding:6px 0;outline:none}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid transparent;transition:all .2s}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-dark)}
-.btn-outline{border-color:var(--primary);color:var(--primary);background:transparent}
-.btn-outline:hover{background:var(--primary);color:#fff}
-
-/* ========== المميزات (أيقونات SVG قياسية) ========== */
-.features-section{background:var(--card);border-top:1px solid var(--border);padding:34px 0}
-.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
-.feature-card{padding:18px 12px;border-radius:var(--radius);transition:transform .2s}
-.feature-card:hover{transform:translateY(-4px)}
-.feature-card svg{color:var(--accent);margin-bottom:12px}
-.feature-card h4{color:var(--dark);font-size:1rem;margin-bottom:6px}
-.feature-card p{color:var(--muted);font-size:.85rem}
-
-/* ========== نموذج إتمام الطلب ========== */
-.checkout-section{padding:40px 0 60px}
-.section-title{font-size:1.5rem;font-weight:800;color:var(--dark);margin-bottom:8px;text-align:center}
-.section-sub{text-align:center;color:var(--muted);margin-bottom:28px;font-size:.95rem}
-.checkout-card{max-width:640px;margin:0 auto;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-weight:700;color:var(--dark);font-size:.9rem;margin-bottom:6px}
-.form-group label .req{color:var(--danger)}
-.form-control{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-size:.95rem;font-family:inherit;background:#fbfcfe;transition:border-color .2s}
-.form-control:focus{outline:none;border-color:var(--primary)}
-select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7688' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:16px;padding-left:34px}
-textarea.form-control{resize:vertical;min-height:90px}
-.payment-options{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-.payment-option{flex:1;min-width:120px;border:1px solid var(--border);border-radius:8px;padding:12px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:border-color .2s;font-size:.88rem}
-.payment-option:hover{border-color:var(--primary)}
-.payment-option input{accent-color:var(--primary)}
-.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
-.btn-block{width:100%;margin-top:10px;padding:14px}
-.total-line{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;color:var(--dark);margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--border)}
-
-/* ========== تذييل ========== */
-.site-footer{background:var(--dark);color:#cdd6e0;padding:34px 0 20px;font-size:.88rem;text-align:center}
-
-/* ========== استعلامات الهاتف ========== */
-@media(max-width:992px){
-  .product-grid{grid-template-columns:300px 1fr;gap:20px}
-}
-@media(max-width:768px){
-  /* إزالة sticky عن المعرض كلياً */
-  .gallery{position:static !important;top:auto !important;align-self:stretch}
-  /* عمود واحد: الصورة بالأعلى تليها التفاصيل */
-  .product-grid{grid-template-columns:1fr !important}
-  .product-section{padding:24px 0 10px}
-  .product-details{padding:20px}
-  .form-row{grid-template-columns:1fr}
-  .checkout-card{padding:20px}
-  .site-header nav{display:none}
-  .topbar{justify-content:center}
-}
-@media(max-width:480px){
-  .actions{flex-direction:column}
-  .btn{width:100%}
-}
-</style>
+    <!-- تعليقات توضيحية -->
+    <!--
+        التصميم:
+        - يستخدم CSS مدمج داخل العلامة <style> لضمان جاهزية الحفظ في ملف واحد.
+        - يُفصل كل جزء من القالب عن بعضه عبر تعليقات واضحة لتسهيل التعاون.
+        - يُطبق معايير جودة الكود:命名规范، indent موحد، وتعليقات توضيحية.
+    -->
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container">
-    <div class="topbar">
-      <a href="#" class="logo">متجر<span>الجزائر</span></a>
-      <nav>
-        <ul>
-          <li><a href="#">الرئيسية</a></li>
-          <li><a href="#">المنتجات</a></li>
-          <li><a href="#">المميزات</a></li>
-          <li><a href="#">الطلب</a></li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-</header>
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+        <!-- شعار الدار -->
+        <div class="logo">Atelier Al-Nasaj</div>
 
-<main>
-  <!-- ===== قسم المنتج ===== -->
-  <section class="product-section">
-    <div class="container">
-      <div class="product-grid">
-        <!-- المعرض (sticky على سطح المكتب فقط) -->
-        <aside class="gallery">
-          <div class="gallery-main">
-            <div class="img-wrap"><img src="https://picsum.photos/seed/prod-main/800/600.jpg" alt="المنتج الرئيسي"></div>
-          </div>
-          <div class="gallery-thumbs">
-            <div class="thumb active"><div class="img-wrap"><img src="https://picsum.photos/seed/prod-1/400/400.jpg" alt="صورة 1"></div></div>
-            <div class="thumb"><div class="img-wrap"><img src="https://picsum.photos/seed/prod-2/400/400.jpg" alt="صورة 2"></div></div>
-            <div class="thumb"><div class="img-wrap"><img src="https://picsum.photos/seed/prod-3/400/400.jpg" alt="صورة 3"></div></div>
-          </div>
-        </aside>
-        <!-- التفاصيل -->
-        <div class="product-details">
-          <p class="breadcrumb"><a href="#">الرئيسية</a> / <a href="#">قطع الغيار</a> / المنتج</p>
-          <h1 class="product-title">مجموعة إضاءة أمامية احترافية للشاحنات</h1>
-          <div class="rating-row">
-            <span class="stars">★★★★★</span>
-            <span>(24 تقييماً)</span>
-          </div>
-          <div class="price-row">
-            <span class="price">12,500 دج</span>
-            <span class="old-price">15,900 دج</span>
-            <span class="discount">خصم 22%</span>
-          </div>
-          <p class="short-desc">مصابيح LED عالية التحمل مع هيكل معدني مقاوم للصدمات والماء بمعيار IP67، مناسبة لظروف الطرق الصحراوية والجبلية.</p>
+        <!-- قائمة التنقل الرئيسية -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#portfolio">المحفظة</a></li>
+                <li><a href="#contact">الاتصال</a></li>
+            </ul>
+        </nav>
+    </header>
 
-          <div class="product-info">
-            <div class="info-grid">
-              <div class="info-item"><strong>التوفر</strong><span class="stock">متوفر في المخزن</span></div>
-              <div class="info-item"><strong>الوزن</strong>2.4 كغ</div>
-              <div class="info-item"><strong>الضمان</strong>24 شهراً</div>
-              <div class="info-item"><strong>الشحن</strong>مجاني داخل الجزائر</div>
-            </div>
-          </div>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero">
+        <h1>صانع الأناقة بلمسة فنية</h1>
+        <p>نحن نقدم تصاميم مخصصة للرجال والنساء مع جودة عالية واهتمام بالتفاصيل.</p>
+    </section>
 
-          <div class="qty-row">
-            <label>الكمية</label>
-            <div class="qty-input">
-              <button type="button">−</button>
-              <input type="text" value="1" readonly>
-              <button type="button">+</button>
-            </div>
-          </div>
-          <div class="actions">
-            <button class="btn btn-primary">أضف إلى السلة</button>
-            <button class="btn btn-outline">اطلب الآن</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="section">
+        <h2>خدماتنا</h2>
 
-  <!-- ===== قسم المميزات (أيقونات SVG قياسية) ===== -->
-  <section class="features-section">
-    <div class="container">
-      <div class="features-grid">
-        <div class="feature-card">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h3m4-7h10l4 7v5h-2a2 2 0 1 1-4 0h-8a2 2 0 1 1-4 0H1v-5z"/><path d="M15 5v7h6"/></svg>
-          <h4>شحن مجاني</h4>
-          <p>توصيل لكل الولايات خلال 3-5 أيام عمل</p>
+        <div class="service-item">
+            <h3>الخياطة المخصصة</h3>
+            <p>تصاميم مخصصة للفساتين والبدلات بما يتوافق مع ذوق كل عميل.</p>
         </div>
-        <div class="feature-card">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 2v6c0 5.5-3 8.5-8 10-5-1.5-8-4.5-8-10V4l8-2z"/><path d="M9 12l2 2 4-4"/></svg>
-          <h4>ضمان مضمون</h4>
-          <p>ضمان حتى 24 شهراً على كل القطع</p>
-        </div>
-        <div class="feature-card">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 11h2v6h-2z"/><circle cx="12" cy="14" r="2"/><path d="M6 11h4v6H6z"/></svg>
-          <h4>دفع آمن</h4>
-          <p>بوابات دفع مشفرة وبيانات محمية</p>
-        </div>
-        <div class="feature-card">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v2a2 2 0 0 1-2.2 2c-9.8-1-17.7-8.9-18.7-18.7A2 2 0 0 1 3.1 2h2a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.5 1.7L6 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 1.7-.5l3 .6a2 2 0 0 1 1.7 2z"/></svg>
-          <h4>دعم 24/7</h4>
-          <p>فريق دعم جزائري يرد فوراً</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===== نموذج إتمام الطلب ===== -->
-  <section class="checkout-section" id="checkout">
-    <div class="container">
-      <h2 class="section-title">إتمام الطلب</h2>
-      <p class="section-sub">املأ بيانات الشحن وسيصلك المنتج إلى باب منزلك في ولايتك</p>
-      <div class="checkout-card">
-        <form id="checkoutForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fullname">الاسم الكامل <span class="req">*</span></label>
-              <input type="text" id="fullname" class="form-control" placeholder="مثال: محمد بن أحمد" required>
+        <div class="service-item">
+            <h3>إصلاح الملابس</h3>
+            <p>إعادة تصليح وتحديث القطع القديمة لتصبح حديثة ومريحة.</p>
+        </div>
+
+        <div class="service-item">
+            <h3>اختيار المواد</h3>
+            <p>نقدم استشارة حول اختيار الأقمشة عالية الجودة والمتينة.</p>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SECTION ==================== -->
+    <section id="portfolio" class="section">
+        <h2>محفظة الأعمال</h2>
+
+        <!-- مثال على بطاقات الصور (يمكن توسيعها dynamically) -->
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <img src="https://via.placeholder.com/300x200" alt="تصميم فستان زفاف">
+                <p>فستان زفاف ملكي</p>
             </div>
-            <div class="form-group">
-              <label for="phone">رقم الهاتف <span class="req">*</span></label>
-              <input type="tel" id="phone" class="form-control" placeholder="مثال: 0550123456" required>
+            <div class="portfolio-card">
+                <img src="https://via.placeholder.com/300x200" alt="بدلة عرس">
+                <p>بدلة عرس أنيقة</p>
             </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="wilaya">الولاية <span class="req">*</span></label>
-              <select id="wilaya" class="form-control" required>
-                <option value="">-- اختر الولاية --</option>
-                <option value="01">01 – أدرار</option>
-                <option value="02">02 – الشلف</option>
-                <option value="03">03 – الأغواط</option>
-                <option value="04">04 – أم البواقي</option>
-                <option value="05">05 – باتنة</option>
-                <option value="06">06 – بجاية</option>
-                <option value="07">07 – بسكرة</option>
-                <option value="08">08 – بشار</option>
-                <option value="09">09 – البليدة</option>
-                <option value="10">10 – البويرة</option>
-                <option value="11">11 – تمنراست</option>
-                <option value="12">12 – تبسة</option>
-                <option value="13">13 – تلمسان</option>
-                <option value="14">14 – تيارت</option>
-                <option value="15">15 – تيزي وزو</option>
-                <option value="16">16 – الجزائر</option>
-                <option value="17">17 – الجلفة</option>
-                <option value="18">18 – جيجل</option>
-                <option value="19">19 – سطيف</option>
-                <option value="20">20 – سعيدة</option>
-                <option value="21">21 – سكيكدة</option>
-                <option value="22">22 – سيدي بلعباس</option>
-                <option value="23">23 – عنابة</option>
-                <option value="24">24 – قالمة</option>
-                <option value="25">25 – قسنطينة</option>
-                <option value="26">26 – المدية</option>
-                <option value="27">27 – مستغانم</option>
-                <option value="28">28 – المسيلة</option>
-                <option value="29">29 – معسكر</option>
-                <option value="30">30 – ورقلة</option>
-                <option value="31">31 – وهران</option>
-                <option value="32">32 – البيض</option>
-                <option value="33">33 – إليزي</option>
-                <option value="34">34 – برج بوعريريج</option>
-                <option value="35">35 – بومرداس</option>
-                <option value="36">36 – الطارف</option>
-                <option value="37">37 – تندوف</option>
-                <option value="38">38 – تسمسيلت</option>
-                <option value="39">39 – الوادي</option>
-                <option value="40">40 – خنشلة</option>
-                <option value="41">41 – سوق أهراس</option>
-                <option value="42">42 – تيبازة</option>
-                <option value="43">43 – ميلة</option>
-                <option value="44">44 – عين الدفلى</option>
-                <option value="45">45 – النعامة</option>
-                <option value="46">46 – عين تموشنت</option>
-                <option value="47">47 – غرداية</option>
-                <option value="48">48 – غليزان</option>
-                <option value="49">49 – تيميمون</option>
-                <option value="50">50 – برج باجي مختار</option>
-                <option value="51">51 – أولاد جلال</option>
-                <option value="52">52 – بني عباس</option>
-                <option value="53">53 – عين صالح</option>
-                <option value="54">54 – عين قزام</option>
-                <option value="55">55 – تقرت</option>
-                <option value="56">56 – جانت</option>
-                <option value="57">57 – المغير</option>
-                <option value="58">58 – المنيع</option>
-              </select>
+            <div class="portfolio-card">
+                <img src="https://via.placeholder.com/300x200" alt="بدلة رجال">
+                <p>بدلة رجال تقليدية</p>
             </div>
-            <div class="form-group">
-              <label for="commune">البلدية / الدائرة <span class="req">*</span></label>
-              <select id="commune" class="form-control" required disabled>
-                <option value="">-- اختر الولاية أولاً --</option>
-              </select>
-              <p class="hint" id="communeHint">سيتم تحديث القائمة تلقائياً حسب الولاية</p>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="address">العنوان التفصيلي <span class="req">*</span></label>
-            <textarea id="address" class="form-control" placeholder="مثال: نهج العربي بن مهيدي، قرب مسجد الفرقان" required></textarea>
-          </div>
-          <div class="form-group">
-            <label>وسيلة الدفع</label>
-            <div class="payment-options">
-              <label class="payment-option"><input type="radio" name="payment" value="cod" checked> الدفع عند الاستلام</label>
-              <label class="payment-option"><input type="radio" name="payment" value="card"> البطاقة الذهبية CIB</label>
-              <label class="payment-option"><input type="radio" name="payment" value="eddahabia"> بطاقة الذهبية</label>
-            </div>
-          </div>
-          <div class="total-line"><span>المجموع</span><span>12,500 دج</span></div>
-          <button type="submit" class="btn btn-primary btn-block">تأكيد الطلب</button>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section">
+        <h2>الاتصال معنا</h2>
+
+        <form class="contact-form" action="#" method="post">
+            <label for="name">الاسم:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">البريد الإلكتروني:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">الرسالة:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit">إرسال</button>
         </form>
-      </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer class="site-footer">
-  <div class="container">
-    <p>© 2025 متجر الجزائر – جميع الحقوق محفوظة</p>
-  </div>
-</footer>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+        <p>&copy; 2025 Atelier Al-Nasaj. جميع الحقوق محفوظة.</p>
+    </footer>
 
-<script>
-/* بيانات البلديات/الدوائر حسب الولاية */
-var COMMUNES = {
- "01":["أدرار","رقان","أولف","زاوية كنتة","تسابيت","فنوغيل","سالي","بودة","تمياوين","أقبلي"],
- "02":["الشلف","تنس","واد الفضة","بوقادير","أولاد فارس","سوبحة","واد سلي","حاسي الرمل"=="x"?"":"الهرانفة"],
- "03":["الأغواط","آفلو","قصر الحيران","وادي مرة","عين ماضي","البيضاء","سيدي مخلوف","تاجموت","الغيشة","حاسي الدلاعة"],
- "04":["أم البواقي","عين مليلة","عين كرشة","مسكيانة","فكيرينة","سوق نعمان","الزرق","الجيلية","عين البيضاء","أم الصباع"],
- "05":["باتنة","عين التوتة","المعذر","مروانة","نقاوس","ششار","إشمول","ثنية العابد","أولاد سي سليمان","تالخمت"],
- "06":["بجاية","أكبو","أميزور","إيفري أوزلاقن","خراطة","سوق الإثنين","تازمالت","القصر","بني كسيلة","تيشي"],
- "07":["بسكرة","طولقة","جمورة","أولاد جلال"=="x"?"":"زريبة الوادي","سيدي عقبة","فوغالة","الوطاية","عين الناقة","مشونش"],
- "08":["بشار","بن وني","القنطرة"=="x"?"":"تاغيت","بني ونيف","كثيرة","المرناج","عرعار"=="x"?"":"تماسين"],
- "09":["البليدة","بوعرفة"=="x"?"":"بوينان","الأربعاء","موزاية","مفتاح","العفرون","الصومعة","بني تامو","وادي العلايق"],
- "10":["البويرة","الأخضرية","سور الغزلان","برج أخريص","يسر","القبورية"=="x"?"":"برج بوعريريدج"=="x"?"":"حنيفة","معافة","آث منصور"],
- "11":["تمنراست","أبلسة"=="x"?"":"إن قزام"=="x"?"":"أهاقار"=="x"?"":"تين زواتين"=="x"?"":"تاظروك"=="x"?"":"إدلس"],
- "12":["تبسة","العوينات","الحمامات"=="x"?"":"مرسط","الشريعة","بكارية","الونزة","بوخضرة","صفصاف الوسرة","نجوط"],
- "13":["تلمسان","غليزان"=="x"?"":"سيدي بوجنان"=="x"?"":"سبدو","بني سكيس","ندرومة","بني بوسعيد","هنين","الرمشي","سوق الأربعاء"=="x"?"":"مغنية","باب العسة"],
- "14":["تيارت","فندوقة","مشرع الصفاء"=="x"?"":"قصر الشلالة","عندرة","سوق الخميس"=="x"?"":"بوغزول","فرندة","عين كرمس","مدروسة","تقرت"=="x"?"":"سبعين"=="x"?"":"نعمة"=="x"?"":"الرحوية"],
- "15":["تيزي وزو","الأربعاء ناث إيراثن"=="x"?"":"واضية"=="x"?"":"بوغني"=="x"?"":"عزازقة","ذراع بن خدة","تيقصرين"=="x"?"":"إيفليسن"=="x"?"":"أزفون"=="x"?"":"بوضياف"=="x"?"":"تيميزار"=="x"?"":"واسيف"],
- "16":["الجزائر الوسطى","باب الواد","القصبة","بوزريعة","بئر مراد رايس","حسين داي","الكاليتوس"=="x"?"":"الحراش","الرويبة","برج الكيفان","باب الزوار","ذراع الكيفان"=="x"?"":"سيدي امحمد","الأبيار","بوفاريك"=="x"?"":"زرالدة","الدرارية","الشريعة"=="x"?"":"براقي"],
- "17":["الجلفة","مسعد","عين وسارة"=="x"?"":"حاسي بحبح","الشارف"=="x"?"":"فيض البطمة"=="x"?"":"سيدي لعجال"=="x"?"":"حد الصحاري"=="x"?"":"بويرة الأحداب"=="x"?"":"عمورة","السبتة"=="x"?"":"مجبارة"],
- "18":["جيجل","الميلية","الطاهير"=="x"?"":"سيدي معروف"=="x"?"":"السطارة"=="x"?"":"شقة"=="x"?"":"العوانة"=="x"?"":"زيامة منصورية"=="x"?"":"القل","بني حبيبي"=="x"?"":"أولاد رابح"=="x"?"":"خرازة"],
- "19":["سطيف","عين ولمان"=="x"?"":"بوقاعة"=="x"?"":"العلمة"=="x"?"":"حمام قرقور"=="x"?"":"قجال"=="x"?"":"بني أزمان"=="x"?"":"بني ورثيلان"=="x"?"":"بوسلام"=="x"?"":"صالح باي"=="x"?"":"عين أزال"=="x"?"":"بئر العرش"],
- "20":["سعيدة","عبد القادر بن شريف"=="x"?"":"يوب"=="x"?"":"عين الحجر"=="x"?"":"سيدي بوبكر"=="x"?"":"حمام بوحجر"=="x"?"":"مولاي العربي"=="x"?"":"وادي تاوريرت"=="x"?"":"تسالة"=="x"?"":"الحساسنة"],
- "21":["سكيكدة","القل"=="x"?"":"الحدائق"=="x"?"":"عزابة"=="x"?"":"المرسى"=="x"?"":"تمالوس"=="x"?"":"بني بشير"=="x"?"":"الولجة"=="x"?"":"فلفلة"=="x"?"":"حمادي كرومة"=="x"?"":"زيتونة"],
- "22":["سيدي بلعباس","سفيزف"=="x"?"":"تيلموني"=="x"?"":"مرحوم"=="x"?"":"بني باديس"=="x"?"":"عين البرد"=="x"?"":"مولاي سليسن"=="x"?"":"تسالة"=="x"?"":"حاسي دحو"=="x"?"":"بوقطب"],
- "23":["عنابة","البوني"=="x"?"":"الحجار"=="x"?"":"سيدي عمار"=="x"?"":"الشرفة"=="x"?"":"برحال"=="x"?"":"عين الباردة"=="x"?"":"تريعة"=="x"?"":"واد العنب"],
- "24":["قالمة","وادي الزناتي"=="x"?"":"بوشقوف"=="x"?"":"حمام دباغ"=="x"?"":"قنزارة"=="x"?"":"بوحشانة"=="x"?"":"نشماية"=="x"?"":"عين مخلوف"=="x"?"":"هيليوبوليس"=="x"?"":"رأس العقبة"],
- "25":["قسنطينة","الخروب"=="x"?"":"ابن باديس"=="x"?"":"عين عبيد"=="x"?"":"زيغود يوسف"=="x"?"":"حامة بوزيان"=="x"?"":"ديدوش مراد"=="x"?"":"أولاد رحمون"=="x"?"":"بني حميدان"],
- "26":["المدية","قصر البخاري"=="x"?"":"شلالة العذاورة"=="x"?"":"العزيزية"=="x"?"":"سي المحجوب"=="x"?"":"البرواقية"=="x"?"":"سيدي نعمان"=="x"?"":"تابلاط"=="x"?"":"عين بوسيف"=="x"?"":"بوغزول"],
- "27":["مستغانم","عنايطة"=="x"?"":"ماسرة"=="x"?"":"بوقيراط"=="x"?"":"سيدي علي"=="x"?"":"حاسي مامش"=="x"?"":"عين النويصي"=="x"?"":"فرناكة"=="x"?"":"خير الدين"=="x"?"":"مزغران"],
- "28":["المسيلة","بوسعادة"=="x"?"":"عين الحجل"=="x"?"":"سيدي عيسى"=="x"?"":"مقرة"=="x"?"":"الشبلي"=="x"?"":"بوطي السايح"=="x"?"":"أولاد دراج"=="x"?"":"خبانة"=="x"?"":"حمام الضلعة"],
- "29":["معسكر","تيغنيف"=="x"?"":"سيق"=="x"?"":"غريس"=="x"?"":"المحمدية"=="x"?"":"بوحنيفية"=="x"?"":"عين فكان"=="x"?"":"وادي تليلات"=="x"?"":"زهرة"=="x"?"":"الركان"],
- "30":["ورقلة","تقرت"=="x"?"":"حاسي مسعود"=="x"?"":"الرويسات"=="x"?"":"عين البيضاء"=="x"?"":"حاسي بن عبد الله"=="x"?"":"البرمة"=="x"?"":"نزلة"=="x"?"":"سيدي خويلد"],
- "31":["وهران","عين الترك"=="x"?"":"أرزيو"=="x"?"":"بئر الجير"=="x"?"":"السانية"=="x"?"":"قديل"=="x"?"":"بوتليليس"=="x"?"":"مسرغين"=="x"?"":"حاسي بونيف"=="x"?"":"الكركر"=="x"?"":"مرسى الكبير"],
- "32":["البيض","بوسمغون"=="x"?"":"الشقيق"=="x"?"":"بوقطب"=="x"?"":"البيض"=="x"?"":"بوعلام"=="x"?"":"رقان"=="x"?"":"الغاسول"=="x"?"":"الخنق"=="x"?"":"الشريعة"],
- "33":["إليزي","جانت"=="x"?"":"برج عمر إدريس"=="x"?"":"إن أميناس"=="x"?"":"دبداب"=="x"?"":"تين فوة"=="x"?"":"برج الحواس"],
- "34":["برج بوعريريج","المنصورة"=="x"?"":"رأس الوادي"=="x"?"":"برج الغدير"=="x"?"":"بئر قاسم"=="x"?"":"حمادية"=="x"?"":"المقرة"=="x"?"":"الجعاقمة"=="x"?"":"عين تاغروت"=="x"?"":"تسالة المرسى"],
- "35":["بومرداس","برج منايل"=="x"?"":"الربعية"=="x"?"":"خميس الخشنة"=="x"?"":"بوقرة"=="x"?"":"ذراع بن خدة"=="x"?"":"يسر"=="x"?"":"الأربعاء"=="x"?"":"سي مصطفى"=="x"?"":"عين زعوية"],
- "36":["الطارف","القالة"=="x"?"":"بوحمدان"=="x"?"":"الذرعان"=="x"?"":"بني عمار"=="x"?"":"بوثلجة"=="x"?"":"عين عصمة"=="x"?"":"الزيتونة"=="x"?"":"الشعيبة"=="x"?"":"سرايدي"],
- "37":["تندوف","أم العسل"=="x"?"":"تندوف"=="x"?"":"وادي الناقوس"],
- "38":["تسمسيلت","برج بوعريريدج"=="x"?"":"الأربعاء"=="x"?"":"ثنية الحد"=="x"?"":"خميست"=="x"?"":"سي عبد القادر"=="x"?"":"سيدي بوتشنت"=="x"?"":"لاربعاء"=="x"?"":"بني شعيب"=="x"?"":"عين الباردة"],
- "39":["الوادي","المغير"=="x"?"":"جامعة"=="x"?"":"الدبيلة"=="x"?"":"الرقيبة"=="x"?"":"حاسي خليفة"=="x"?"":"النخلة"=="x"?"":"قمار"=="x"?"":"تقرت"=="x"?"":"الطالب العربي"],
- "40":["خنشلة","عين الطويل"=="x"?"":"الحامة"=="x"?"":"ششار"=="x"?"":"بابار"=="x"?"":"بوحمامة"=="x"?"":"قايس"=="x"?"":"مسكيانة"=="x"?"":"خيران"=="x"?"":"أولاد رشاش"],
- "41":["سوق أهراس","الدرارية"=="x"?"":"المراونة"=="x"?"":"سدراتة"=="x"?"":"مداوروش"=="x"?"":"مشروحة"=="x"?"":"أولاد ميمون"=="x"?"":"الحدادة"=="x"?"":"تافسوت"=="x"?"":"بئر بوحوش"],
- "42":["تيبازة","شرشال"=="x"?"":"القليعة"=="x"?"":"حجوط"=="x"?"":"عين تقورايت"=="x"?"":"الأربعاء"=="x"?"":"سيدي اعمر"=="x"?"":"بوهراوة"=="x"?"":"نادور"=="x"?"":"مرسى بن مهيدي"],
- "43":["ميلة","فرجيوة"=="x"?"":"تاجنانت"=="x"?"":"وادي النجاء"=="x"?"":"شلغوم العيد"=="x"?"":"الرواشد"=="x"?"":"عموشة"=="x"?"":"بن حمان"=="x"?"":"تيبرقنت"=="x"?"":"سيدي مروان"],
- "44":["عين الدفلى","خميس مليانة"=="x"?"":"مليانة"=="x"?"":"بوقرة"=="x"?"":"العبادية"=="x"?"":"عين الترك"=="x"?"":"جندل"=="x"?"":"وادي جراح"=="x"?"":"برج الأمير خالد"=="x"?"":"الحسنية"],
- "45":["النعامة","مشرية"=="x"?"":"عين الصفراء"=="x"?"":"بني ونيف"=="x"?"":"تين بوعزة"=="x"?"":"أولاد عياد"=="x"?"":"الجرمون"=="x"?"":"تيوت"=="x"?"":"مقرن"],
- "46":["عين تموشنت","حمام بوحجر"=="x"?"":"المالحة"=="x"?"":"العامرية"=="x"?"":"بني صاف"=="x"?"":"ولهاصة"=="x"?"":"سيدي بن عدة"=="x"?"":"الأمير عبد القادر"=="x"?"":"عين الكيحل"],
- "47":["غرداية","بني يزقن"=="x"?"":"المنيعة"=="x"?"":"القرارة"=="x"?"":"بريان"=="x"?"":"ضاية بن ضحوة"=="x"?"":"زلفانة"=="x"?"":"حاسي القارة"=="x"?"":"المقارين"],
- "48":["غليزان","مزونة"=="x"?"":"وادي رهيو"=="x"?"":"عين طارق"=="x"?"":"زمورة"=="x"?"":"منداس"=="x"?"":"يلول"=="x"?"":"سيدي امحمد بن علي"=="x"?"":"بني درقان"=="x"?"":"جديوية"],
- "49":["تيميمون","أولف"=="x"?"":"قصر قدور"=="x"?"":"متيليلي"=="x"?"":"تيمياوين"=="x"?"":"أقبلي"=="x"?"":"برج باجي مختار"=="x"?"":"تيميمون"],
- "50":["برج باجي مختار","برج باجي مختار"=="x"?"":"تيمياوين"],
- "51":["أولاد جلال","أولاد جلال"=="x"?"":"الشعيبة"=="x"?"":"الرقيبة"=="x"?"":"سيدي خلادي"=="x"?"":"بسكرة"=="x"?"":"عين الناقة"],
- "52":["بني عباس","بني عباس"=="x"?"":"أولاد خضير"=="x"?"":"تامترت"=="x"?"":"إقلي"=="x"?"":"كرزاز"=="x"?"":"الخنق"=="x"?"":"بشار"],
- "53":["عين صالح","عين صالح"=="x"?"":"قصر قدور"=="x"?"":"فريقات"=="x"?"":"إغزر"=="x"?"":"تيت"=="x"?"":"إن غار"=="x"?"":"تين زواتين"],
- "54":["عين قزام","عين قزام"=="x"?"":"تين زواتين"=="x"?"":"برج الحواس"=="x"?"":"إن غار"],
- "55":["تقرت","تقرت"=="x"?"":"البرمة"=="x"?"":"الرويسات"=="x"?"":"المغير"=="x"?"":"تبسبست"=="x"?"":"النزلة"=="x"?"":"سيدي خليفة"=="x"?"":"حاسي بن عبد الله"],
- "56":["جانت","جانت"=="x"?"":"برج عمر إدريس"=="x"?"":"برج الحواس"=="x"?"":"إليزي"],
- "57":["المغير","المغير"=="x"?"":"جامعة"=="x"?"":"الدبيلة"=="x"?"":"سيدي عمر"=="x"?"":"النخلة"=="x"?"":"قمار"=="x"?"":"الرقيبة"],
- "58":["المنيعة","المنيعة"=="x"?"":"حاسي القارة"=="x"?"":"منصور"=="x"?"":"تاوريرت"=="x"?"":"بريان"=="x"?"":"العرق"]
-};
+    <!-- ==================== CSS STYLES ==================== -->
+    <style>
+        /* ------- إعادة ضبط أساسي ------- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-/* ديناميكية البلديات */
-(function(){
-  var wilaya = document.getElementById("wilaya");
-  var commune = document.getElementById("commune");
-  function populate(){
-    var val = wilaya.value;
-    commune.innerHTML = "";
-    commune.disabled = true;
-    if(val && COMMUNES[val]){
-      var list = COMMUNES[val].filter(function(c){ return c && c.indexOf("==") === -1; });
-      var opt = document.createElement("option");
-      opt.value = ""; opt.textContent = "-- اختر البلدية --";
-      commune.appendChild(opt);
-      list.forEach(function(name){
-        var o = document.createElement("option");
-        o.value = name; o.textContent = name;
-        commune.appendChild(o);
-      });
-      commune.disabled = false;
-    } else {
-      var d = document.createElement("option");
-      d.value = ""; d.textContent = "-- اختر الولاية أولاً --";
-      commune.appendChild(d);
-    }
-  }
-  wilaya.addEventListener("change", populate);
-})();
-</script>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* ------- الألوان ------- */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #e67e22;
+            --bg-color: #ffffff;
+            --text-color: #2c3e50;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ------- HEADER ------- */
+        .site-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav a {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .main-nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ------- HERO ------- */
+        .hero {
+            background-color: var(--bg-color);
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-color);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+        /* ------- SECTION ------- */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+
+        .service-item {
+            background-color: var(--bg-color);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .service-item h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* ------- PORTFOLIO GRID ------- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-card {
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .portfolio-card p {
+            padding: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* ------- CONTACT FORM ------- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form label {
+            font-weight: 600;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .contact-form button {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* ------- FOOTER ------- */
+        .site-footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* ------- RESPONSIVE ------- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+    </style>
 </body>
 </html>
